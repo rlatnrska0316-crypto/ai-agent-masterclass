@@ -112,6 +112,10 @@
   label.btn{cursor:pointer;}
   .file-input-hidden{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
   .photo-guide{margin:12px 4px 0; text-align:center; color:var(--sub); font-size:.98rem; line-height:1.65;}
+  .chrome-guide{margin:0 0 20px; padding:20px; border-radius:var(--radius); background:var(--accent-soft); border:2px solid var(--accent);}
+  .chrome-guide h3{font-size:1.12rem; margin-bottom:8px;}
+  .chrome-guide p{margin:0; line-height:1.7;}
+  .chrome-guide .btn{margin-top:16px; text-decoration:none;}
   .photo-preview{margin-top:16px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface2);}
   .photo-preview img{display:block; width:100%; max-height:420px; object-fit:cover;}
   .photo-empty{padding:38px 20px; text-align:center; color:var(--sub);}
@@ -489,8 +493,27 @@ function applyFontSize(){
 }
 
 /* ================= photo ================= */
+function needsChromeGuide(){
+  var ua = navigator.userAgent || "";
+  if (!/Android/i.test(ua)) return false;
+  /* Samsung Internet, Edge, Opera, Whale and in-app browsers all carry
+     "Chrome/" in their user agent, so exclude them explicitly. What is
+     left with "Chrome/" and no WebView marker is Chrome itself. */
+  var isChrome = /Chrome\//.test(ua)
+    && !/SamsungBrowser|EdgA|OPR\/|Whale|YaBrowser|KAKAOTALK|NAVER|; wv\)/i.test(ua);
+  return !isChrome;
+}
+function chromeGuideHTML(){
+  if (!needsChromeGuide()) return "";
+  return '<section class="chrome-guide">'
+    + '<h3>🖼 갤러리가 바로 열리게 하려면</h3>'
+    + '<p>사진을 고를 때 파일 화면이 나오면, 아래 버튼을 눌러 크롬으로 열어 주세요. 크롬에서는 갤러리가 바로 열려요.</p>'
+    + '<a class="btn accent" href="intent://rlatnrska0316-crypto.github.io/ai-agent-masterclass/maum-hanjul/#Intent;scheme=https;package=com.android.chrome;end">크롬으로 열기</a>'
+    + '</section>';
+}
 function renderPhoto(app){
   var html = flowHead("home", 1)
+    + chromeGuideHTML()
     + '<h2 class="flow-title">오늘의 사진 한 장</h2>'
     + '<p class="flow-sub">오늘 마음에 남은 장면을 사진으로 남겨 보세요. 사진 없이 계속해도 괜찮아요.</p>'
     + '<div class="btn-row two">'
