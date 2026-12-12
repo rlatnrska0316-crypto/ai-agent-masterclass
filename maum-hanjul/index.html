@@ -439,7 +439,7 @@ function renderHome(app){
   var now = new Date();
   var inProgress = draft.photo || draft.emotion || draft.memo;
   var todays = records.filter(function(r){ return isToday(r.date); });
-  var html = "";
+  var html = chromeGuideHTML();
 
   html += '<div class="top-row"><div class="date-text">'+fmtDate(now.toISOString())+'</div>'
         + '<button type="button" class="font-toggle" id="fontToggle" aria-pressed="'+settings.big+'"><span class="aa">가</span> 글씨 크게</button></div>';
