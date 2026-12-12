@@ -109,6 +109,9 @@
   .flow-title{font-size:1.45rem; font-weight:800; margin-bottom:8px;}
   .flow-sub{color:var(--sub); margin:0 0 18px;}
 
+  label.btn{cursor:pointer;}
+  .file-input-hidden{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
+  .photo-guide{margin:12px 4px 0; text-align:center; color:var(--sub); font-size:.98rem; line-height:1.65;}
   .photo-preview{margin-top:16px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface2);}
   .photo-preview img{display:block; width:100%; max-height:420px; object-fit:cover;}
   .photo-empty{padding:38px 20px; text-align:center; color:var(--sub);}
@@ -242,8 +245,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modalRoot"></div>
 
-<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1" />
-<input type="file" id="albumInput" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1" />
+<input type="file" id="cameraInput" accept="image/*" capture="environment" class="file-input-hidden" aria-hidden="true" tabindex="-1" />
+<input type="file" id="albumInput" accept="image/*" class="file-input-hidden" aria-hidden="true" tabindex="-1" />
 
 <script>
 "use strict";
@@ -491,9 +494,10 @@ function renderPhoto(app){
     + '<h2 class="flow-title">오늘의 사진 한 장</h2>'
     + '<p class="flow-sub">오늘 마음에 남은 장면을 사진으로 남겨 보세요. 사진 없이 계속해도 괜찮아요.</p>'
     + '<div class="btn-row two">'
-    + '<button type="button" class="btn" id="cameraBtn">📷 사진 찍기</button>'
-    + '<button type="button" class="btn secondary" id="albumBtn">🖼 앨범에서 선택하기</button>'
+    + '<label class="btn" for="cameraInput">📷 사진 찍기</label>'
+    + '<label class="btn secondary" for="albumInput">🖼 앨범에서 선택하기</label>'
     + '</div>'
+    + '<p class="photo-guide">앨범에서 선택하기를 누르면 사진첩이 열려요. 원하는 사진을 한 번 눌러 주세요.</p>'
     + '<div class="photo-preview">'
     + (draft.photo
         ? '<img src="'+draft.photo+'" alt="선택한 사진 미리보기">'
@@ -506,8 +510,6 @@ function renderPhoto(app){
     + '</div>';
   app.innerHTML = html;
   bindBack("home");
-  document.getElementById("cameraBtn").addEventListener("click", function(){ document.getElementById("cameraInput").click(); });
-  document.getElementById("albumBtn").addEventListener("click", function(){ document.getElementById("albumInput").click(); });
   document.getElementById("photoNext").addEventListener("click", function(){ go("emotion"); });
   var rm = document.getElementById("photoRemove");
   if (rm) rm.addEventListener("click", function(){ draft.photo = null; render(); });
