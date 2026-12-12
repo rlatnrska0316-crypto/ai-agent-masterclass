@@ -1,0 +1,1170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>오늘, 내 마음 한 줄</title>
+<style>
+  :root{
+    --bg:#eef3ec; --surface:#ffffff; --surface2:#f4f8f1; --ink:#22312a; --sub:#5a6d61;
+    --line:#d8e2d5; --primary:#2e6b4f; --primary-ink:#ffffff; --primary-soft:#e2efe4;
+    --accent:#d96f4e; --accent-soft:#fbe9e0; --gold:#b8862b; --danger:#b23a2e;
+    --shadow:0 10px 30px rgba(34,60,45,.10); --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#141b16; --surface:#1e2821; --surface2:#243128; --ink:#eef4ee; --sub:#a9bcab;
+      --line:#33453a; --primary:#5aa87f; --primary-ink:#0f1a13; --primary-soft:#27392d;
+      --accent:#eda07f; --accent-soft:#3a2b22; --gold:#e0b45c; --danger:#f0937f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{font-size:18px;}
+  html.big{font-size:21.5px;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.6; word-break:keep-all;
+    padding-bottom:calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .wrap{max-width:680px; margin:0 auto; padding:20px 18px 8px;}
+  h1,h2,h3{font-family:"Noto Serif KR","Apple SD Gothic Neo",Georgia,serif; line-height:1.35; margin:0;}
+  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+  button:focus-visible, textarea:focus-visible, a:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .hidden{display:none !important;}
+
+  /* ---------- common ---------- */
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
+    min-height:62px; padding:14px 20px; border-radius:16px; font-size:1.08rem; font-weight:700;
+    background:var(--primary); color:var(--primary-ink); transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.985);}
+  .btn[disabled]{opacity:.55; cursor:default;}
+  .btn.secondary{background:var(--surface); color:var(--ink); border:2px solid var(--line);}
+  .btn.accent{background:var(--accent); color:#fff;}
+  @media (prefers-color-scheme: dark){ .btn.accent{color:#241209;} }
+  .btn.small{min-height:52px; font-size:1rem; padding:10px 16px;}
+  .btn-row{display:grid; gap:12px; margin-top:16px;}
+  .btn-row.two{grid-template-columns:1fr 1fr;}
+  @media (max-width:430px){ .btn-row.two{grid-template-columns:1fr;} }
+  .link-btn{display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; color:var(--sub); font-size:.95rem; text-decoration:underline; text-underline-offset:3px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;}
+  .muted{color:var(--sub);}
+  .chip{display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-weight:700; font-size:.95rem;}
+  @media (prefers-color-scheme: dark){ .chip{color:#bfe3cc;} }
+  textarea{
+    width:100%; min-height:130px; padding:16px; border:2px solid var(--line); border-radius:16px;
+    background:var(--surface); color:var(--ink); font:inherit; font-size:1.05rem; line-height:1.65; resize:vertical;
+  }
+  textarea::placeholder{color:var(--sub); opacity:.85;}
+  textarea.short{min-height:64px;}
+  label.field-label{display:block; font-weight:700; margin:18px 0 8px;}
+
+  /* ---------- home ---------- */
+  .top-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px;}
+  .date-text{color:var(--sub); font-size:.98rem; font-weight:600;}
+  .font-toggle{
+    display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:8px 16px;
+    border:2px solid var(--line); border-radius:999px; background:var(--surface); font-weight:700; font-size:.95rem;
+  }
+  .font-toggle .aa{font-size:1.15rem; line-height:1;}
+  .font-toggle[aria-pressed="true"]{background:var(--primary); color:var(--primary-ink); border-color:var(--primary);}
+  .hero{position:relative; overflow:hidden; margin-top:14px; padding:30px 24px 26px; border-radius:26px; background:var(--primary); color:#fff; box-shadow:var(--shadow);}
+  @media (prefers-color-scheme: dark){ .hero{background:#234534; color:#eef6ef;} }
+  .hero .leaf{position:absolute; right:-18px; top:-14px; opacity:.22; pointer-events:none;}
+  .hero .leaf2{position:absolute; right:64px; bottom:-30px; opacity:.14; transform:rotate(40deg); pointer-events:none;}
+  .hero h1{font-size:1.72rem; font-weight:800; position:relative;}
+  .hero .question{position:relative; margin-top:14px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.14); font-size:1.08rem; line-height:1.65;}
+  .hero .question .q-label{display:block; font-size:.88rem; font-weight:700; letter-spacing:.04em; opacity:.9; margin-bottom:4px;}
+  .hero .btn{margin-top:20px; background:#fff; color:#24553e; position:relative;}
+  @media (prefers-color-scheme: dark){ .hero .btn{background:#e9f4ea; color:#1d4030;} }
+  .guide{margin-top:18px;}
+  .guide h2{font-size:1.12rem; margin-bottom:10px;}
+  .guide ol{margin:0; padding-left:1.35em;}
+  .guide li{margin:6px 0;}
+  .guide .btn{margin-top:14px;}
+  .home-note{margin-top:18px; text-align:center; color:var(--sub); font-size:.95rem;}
+  .today-done{margin-top:18px; display:flex; gap:14px; align-items:center;}
+  .today-done img{width:72px; height:72px; object-fit:cover; border-radius:14px; flex:none;}
+  .today-done .thumb-fallback{width:72px; height:72px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2rem; flex:none;}
+  .today-done p{margin:2px 0;}
+
+  /* ---------- flow ---------- */
+  .flow-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+  .back-btn{
+    display:inline-flex; align-items:center; gap:4px; min-height:48px; padding:8px 16px 8px 10px;
+    border:2px solid var(--line); border-radius:999px; background:var(--surface); font-weight:700; font-size:.98rem;
+  }
+  .steps{display:flex; gap:6px; margin:14px 0 20px;}
+  .steps .step{flex:1; text-align:center; font-size:.82rem; font-weight:700; color:var(--sub); padding-top:10px; position:relative;}
+  .steps .step::before{content:""; position:absolute; top:0; left:0; right:0; height:5px; border-radius:99px; background:var(--line);}
+  .steps .step.done{color:var(--primary);}
+  .steps .step.done::before{background:var(--primary);}
+  .steps .step.now{color:var(--accent);}
+  .steps .step.now::before{background:var(--accent);}
+  .flow-title{font-size:1.45rem; font-weight:800; margin-bottom:8px;}
+  .flow-sub{color:var(--sub); margin:0 0 18px;}
+
+  .photo-preview{margin-top:16px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface2);}
+  .photo-preview img{display:block; width:100%; max-height:420px; object-fit:cover;}
+  .photo-empty{padding:38px 20px; text-align:center; color:var(--sub);}
+  .photo-empty .big-emoji{font-size:2.6rem; display:block; margin-bottom:8px;}
+
+  .emotion-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .emotion-btn{
+    min-height:96px; padding:16px 10px; border-radius:18px; background:var(--surface);
+    border:2.5px solid var(--line); font-size:1.18rem; font-weight:800;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    transition:border-color .12s ease, background .12s ease, transform .12s ease;
+  }
+  .emotion-btn .emo{font-size:2rem; line-height:1.1;}
+  .emotion-btn:active{transform:scale(.98);}
+  .emotion-btn.selected{border-color:var(--primary); background:var(--primary-soft);}
+
+  .candidate{
+    display:block; width:100%; text-align:left; padding:18px; margin-top:12px; border-radius:16px;
+    background:var(--surface); border:2.5px solid var(--line); font-size:1.06rem; line-height:1.65;
+  }
+  .candidate.selected{border-color:var(--primary); background:var(--primary-soft);}
+  .candidate .pick{display:block; font-size:.85rem; font-weight:800; color:var(--primary); margin-bottom:4px;}
+  .seed-box{margin-top:22px; padding:20px; border-radius:16px; background:var(--accent-soft); border:1.5px dashed var(--accent);}
+  .seed-box h3{font-size:1.05rem; margin-bottom:6px;}
+  .seed-box p{margin:0 0 12px; font-size:1.08rem;}
+  .care-card{margin-top:14px; padding:18px; border-radius:16px; background:var(--surface2); border:1px solid var(--line);}
+  .care-card h3{font-size:1.05rem; display:flex; align-items:center; gap:10px;}
+  .care-card .num{
+    flex:none; width:32px; height:32px; border-radius:50%; background:var(--primary); color:var(--primary-ink);
+    display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800;
+    font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  .care-card p{margin:8px 0 12px; color:var(--sub);}
+  .care-card textarea{min-height:58px; padding:12px 14px;}
+
+  /* ---------- record card ---------- */
+  .record-card{overflow:hidden; padding:0;}
+  .record-card .rc-photo{width:100%; max-height:380px; object-fit:cover; display:block;}
+  .record-card .rc-body{padding:22px;}
+  .record-card .rc-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--sub); font-size:.95rem; margin-bottom:12px;}
+  .record-card .rc-line{font-family:"Noto Serif KR",Georgia,serif; font-size:1.34rem; font-weight:700; line-height:1.55; margin:0 0 14px;}
+  .record-card .rc-memo{margin:0 0 10px; white-space:pre-wrap;}
+  .record-card .rc-seed{margin:14px 0 0; padding:14px 16px; border-radius:14px; background:var(--accent-soft); font-size:1rem;}
+  .record-card .rc-seed b{display:block; font-size:.85rem; color:var(--accent); margin-bottom:3px;}
+  .record-card .rc-care{margin:14px 0 0; padding:0; list-style:none;}
+  .record-card .rc-care li{margin:6px 0; padding-left:1.1em; position:relative;}
+  .record-card .rc-care li::before{content:"·"; position:absolute; left:.25em; font-weight:900; color:var(--primary);}
+  .record-card .rc-care b{color:var(--primary);}
+  .send-box{margin-top:20px;}
+  .text-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px;}
+  .text-choice button{min-height:56px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1rem;}
+  .text-choice button.selected{border-color:var(--primary); background:var(--primary-soft); color:var(--primary);}
+  @media (prefers-color-scheme: dark){ .text-choice button.selected{color:#bfe3cc;} }
+  .preview-wrap{margin-top:14px;}
+  .preview-wrap img:not([src]){display:none;}
+  .preview-wrap img{display:block; width:100%; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow); background:var(--surface2);}
+  .preview-note{margin-top:10px !important; text-align:center; font-size:.95rem;}
+  .send-box h2{font-size:1.18rem; margin-bottom:6px;}
+  .send-box p{margin:0; color:var(--sub);}
+
+  /* ---------- lists ---------- */
+  .page-title{font-size:1.5rem; font-weight:800; margin:6px 0 6px;}
+  .page-sub{color:var(--sub); margin:0 0 18px;}
+  .record-item{
+    display:flex; gap:14px; align-items:center; width:100%; text-align:left; padding:14px;
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:12px; box-shadow:var(--shadow);
+  }
+  .record-item img{width:76px; height:76px; object-fit:cover; border-radius:14px; flex:none;}
+  .record-item .thumb-fallback{width:76px; height:76px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2.1rem; flex:none;}
+  .record-item .ri-date{color:var(--sub); font-size:.9rem; font-weight:700;}
+  .record-item .ri-line{font-weight:700; font-size:1.05rem; line-height:1.5; margin-top:2px;}
+  .empty{margin-top:22px; padding:36px 22px; text-align:center; color:var(--sub);}
+  .empty .big-emoji{font-size:2.6rem; display:block; margin-bottom:10px;}
+  .empty p{margin:4px 0;}
+  .dikasi-item{margin-top:14px; padding:20px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);}
+  .dikasi-item img{width:100%; max-height:240px; object-fit:cover; border-radius:14px; margin-bottom:14px; display:block;}
+  .dikasi-item .dk-seed{font-family:"Noto Serif KR",Georgia,serif; font-size:1.22rem; font-weight:700; line-height:1.6;}
+  .dikasi-item .dk-meta{color:var(--sub); font-size:.92rem; margin-top:10px;}
+
+  /* ---------- month ---------- */
+  .bar-row{display:grid; grid-template-columns:92px 1fr 44px; align-items:center; gap:12px; margin:14px 0; font-weight:700;}
+  .bar-track{height:22px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); overflow:hidden;}
+  .bar-fill{height:100%; border-radius:99px; background:var(--primary); min-width:0; transition:width .5s ease;}
+  .bar-count{text-align:right; color:var(--sub);}
+  .cheer{margin-top:20px; padding:22px; border-radius:var(--radius); background:var(--accent-soft); border:1px solid var(--accent);}
+  .cheer p{margin:0; font-size:1.1rem; line-height:1.7;}
+
+  /* ---------- bottom nav ---------- */
+  .bottom-nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:var(--surface); border-top:1.5px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  .bottom-nav .nav-inner{max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr);}
+  .nav-btn{
+    min-height:68px; padding:9px 2px 7px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    font-size:15.5px; font-weight:700; color:var(--sub); white-space:nowrap;
+  }
+  html.big .nav-btn{font-size:17px;}
+  .nav-btn svg{width:25px; height:25px;}
+  .nav-btn.active{color:var(--primary);}
+  .footer{margin-top:30px; text-align:center; color:var(--sub); font-size:.92rem; line-height:1.7;}
+
+  /* ---------- toast & modal ---------- */
+  .toast{
+    position:fixed; left:50%; transform:translateX(-50%) translateY(20px); z-index:60;
+    bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--ink); color:var(--bg); padding:14px 22px; border-radius:14px; font-weight:700;
+    max-width:min(92vw, 520px); text-align:center; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+    box-shadow:var(--shadow); font-size:1rem;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .modal-backdrop{
+    position:fixed; inset:0; z-index:70; background:rgba(20,30,24,.55);
+    display:flex; align-items:center; justify-content:center; padding:20px;
+  }
+  .modal{background:var(--surface); border-radius:22px; padding:26px 22px; max-width:440px; width:100%; box-shadow:var(--shadow);}
+  .modal h2{font-size:1.25rem; margin-bottom:8px;}
+  .modal p{margin:0; color:var(--sub);}
+  .btn.danger{background:var(--danger); color:#fff;}
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<nav class="bottom-nav" aria-label="주 메뉴">
+  <div class="nav-inner" id="bottomNav"></div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden" aria-hidden="true" tabindex="-1" />
+<input type="file" id="albumInput" accept="image/*" class="hidden" aria-hidden="true" tabindex="-1" />
+
+<script>
+"use strict";
+
+/* ================= data ================= */
+var EMOTIONS = [
+  { name:"기쁨",   emoji:"😊", color:"#e8a13a",
+    lines:["오늘의 기쁨은 작았지만, 마음속에서는 환하게 빛났어요.",
+           "웃을 일이 있었다는 것만으로 오늘은 충분히 좋은 날이에요.",
+           "기쁨은 나누면 커진다지요. 오늘 내 마음이 먼저 환해졌어요."],
+    seed:"웃음 한 조각이 / 오늘 하루를 환하게 물들였다",
+    cheer:"기쁨이 가장 많았던 한 달이었네요. 웃을 일을 잘 찾아내시는 분이세요. 그 밝음을 곁의 사람들과도 나눠 보세요." },
+  { name:"설렘",   emoji:"💗", color:"#e06a8a",
+    lines:["마음이 두근거리는 날은, 아직 내 안에 봄이 있다는 뜻이에요.",
+           "설렘은 나이가 들어도 찾아와요. 오늘 그 손님이 왔네요.",
+           "두근거림을 따라가다 보면, 새로운 이야기가 시작돼요."],
+    seed:"두근거리는 마음이 / 아직 봄이라고 말해 준다",
+    cheer:"설렘이 가장 많았던 한 달이었네요. 새로운 것에 마음이 열려 있다는 뜻이에요. 그 두근거림을 소중히 따라가 보세요." },
+  { name:"평온",   emoji:"🌿", color:"#4d8a5f",
+    lines:["천천히 걷는 시간이, 오늘 내 마음을 가만히 안아 주었어요.",
+           "아무 일 없는 하루가 사실은 가장 큰 선물이에요.",
+           "고요한 마음으로 오늘을 무사히 건너왔어요."],
+    seed:"바람이 지나간 자리마다 / 마음이 고요히 앉는다",
+    cheer:"평온이 가장 많았던 한 달이었네요. 마음을 고요히 지키는 힘이 있으세요. 그 평온이 주변에도 전해지고 있을 거예요." },
+  { name:"슬픔",   emoji:"😔", color:"#5b7fa6",
+    lines:["슬픈 날에도 나는 나를 놓지 않았어요. 그것으로 충분해요.",
+           "눈물이 나는 건 마음이 아직 살아 있다는 증거예요.",
+           "오늘의 슬픔은 내일의 나를 더 깊게 만들어 줄 거예요."],
+    seed:"슬픔이 머문 자리에도 / 내일의 빛은 찾아온다",
+    cheer:"슬픔이 자주 찾아온 한 달이었네요. 힘든 마음을 이렇게 기록으로 남기신 것만으로 잘하고 계세요. 혼자 견디지 마시고, 가까운 사람에게 마음을 나눠 보세요." },
+  { name:"외로움", emoji:"🥹", color:"#8a7bb8",
+    lines:["외로운 마음은, 누군가를 그리워할 줄 안다는 뜻이에요.",
+           "혼자인 시간에도 나는 나와 함께 있었어요.",
+           "그리움이 있는 사람은 마음이 따뜻한 사람이에요."],
+    seed:"그리움이 닿는 곳마다 / 내 마음이 먼저 가 있다",
+    cheer:"외로움이 자주 느껴진 한 달이었네요. 그리워할 줄 아는 마음은 따뜻한 마음이에요. 오래 연락 못 한 분께 짧은 안부 한 줄을 보내 보시는 건 어떨까요?" },
+  { name:"감사",   emoji:"✨", color:"#c99a2e",
+    lines:["당연한 줄 알았던 것들이 오늘은 선물처럼 느껴졌어요.",
+           "감사하는 마음이 하루를 반짝이게 만들었어요.",
+           "고마운 일이 있었다는 건, 사랑받고 있다는 뜻이에요."],
+    seed:"고맙다는 한마디에 / 하루가 반짝이기 시작했다",
+    cheer:"감사가 가장 많았던 한 달이었네요. 작은 것에서 고마움을 찾는 눈이 있으세요. 그 마음이 하루하루를 반짝이게 하고 있어요." },
+  { name:"희망",   emoji:"🌱", color:"#5da24a",
+    lines:["작은 싹 하나가 내일을 향해 고개를 들었어요.",
+           "아직 끝나지 않았어요. 내 이야기는 계속되고 있어요.",
+           "희망은 거창하지 않아요. 오늘 한 걸음이면 충분해요."],
+    seed:"작은 싹 하나가 / 내일을 향해 고개를 든다",
+    cheer:"희망이 가장 많았던 한 달이었네요. 내일을 향해 마음이 열려 있으세요. 그 작은 싹이 자라는 모습을 계속 기록해 보세요." },
+  { name:"허전함", emoji:"☁️", color:"#7d8b96",
+    lines:["허전한 마음에도 빈자리를 채울 무언가가 오고 있어요.",
+           "비어 있는 자리는, 새것이 들어올 자리이기도 해요.",
+           "오늘은 조금 허전했지만, 그 마음도 나의 일부예요."],
+    seed:"빈자리가 있다는 건 / 새 이야기가 들어올 자리라는 뜻",
+    cheer:"허전함이 자주 느껴진 한 달이었네요. 비어 있는 자리는 새 이야기가 들어올 자리이기도 해요. 좋아하는 것 하나를 그 자리에 살며시 놓아 보세요." }
+];
+
+var QUESTIONS = [
+  "오늘 나를 웃게 한 것은 무엇인가요?",
+  "오늘 고마웠던 사람은 누구인가요?",
+  "요즘 내 마음을 가장 많이 차지하는 생각은 무엇인가요?",
+  "오늘 본 것 중에 마음에 남은 장면이 있나요?",
+  "지금 나에게 해 주고 싶은 말 한마디는 무엇인가요?",
+  "오늘 내 몸은 나에게 어떤 신호를 보냈나요?",
+  "오래 기억하고 싶은 오늘의 순간은 무엇인가요?",
+  "요즘 배우고 싶은 것, 해 보고 싶은 것이 있나요?",
+  "오늘 누군가에게 건넨 말 중에 마음에 남는 말이 있나요?",
+  "지금 내 마음의 날씨는 어떤가요? 맑음, 흐림, 비…",
+  "오늘 나를 위해 한 작은 일은 무엇인가요?",
+  "그리운 사람이나 그리운 시절이 떠오르나요?",
+  "오늘 하루를 한 단어로 표현하면 무엇인가요?",
+  "내일의 나에게 부탁하고 싶은 한 가지는 무엇인가요?"
+];
+
+var CARE_STEPS = [
+  { title:"알아차리기", guide:"나는 지금 어떤 감정을 느끼고 있을까요? 이름을 붙여 보는 것만으로 마음이 조금 정리돼요.", ph:"예: 지금 내 마음은 조금 서운해요" },
+  { title:"받아들이기", guide:"이런 감정을 느끼는 것도 자연스러운 일이에요. 나를 탓하지 않아도 괜찮아요.", ph:"예: 서운한 마음이 드는 건 당연해요" },
+  { title:"달래기",     guide:"지금 나에게 필요한 작은 위로는 무엇일까요?", ph:"예: 따뜻한 차 한 잔, 좋아하는 노래 한 곡" },
+  { title:"돌보기",     guide:"오늘 나를 위해 무엇을 해 줄까요? 아주 작은 것이면 충분해요.", ph:"예: 저녁에 10분만 천천히 걷기" }
+];
+
+var NAV = [
+  { id:"home",   label:"오늘",       icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>' },
+  { id:"garden", label:"마음정원",   icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 5 6.5c0 4 2.5 6.5 7 6.5Z"/><path d="M12 11c0-4 3-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/></svg>' },
+  { id:"dikasi", label:"나의 디카시", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>' },
+  { id:"month",  label:"한 달의 나", icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5Z"/></svg>' }
+];
+
+var STORE_KEY = "oneul-maeum-records-v1";
+var SETTING_KEY = "oneul-maeum-settings-v1";
+
+/* ================= state ================= */
+var settings = loadJSON(SETTING_KEY, { big:false, guideSeen:false });
+var records = loadJSON(STORE_KEY, []);
+var view = "home";
+var detailId = null;
+var draft = freshDraft();
+
+function freshDraft(){
+  return { photo:null, emotion:null, memo:"", line:"", seed:"", care:["","","",""], savedId:null, candidates:[] };
+}
+function loadJSON(key, fallback){
+  try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function saveJSON(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+  catch(e){ return false; }
+}
+function emotionOf(name){
+  for (var i=0;i<EMOTIONS.length;i++) if (EMOTIONS[i].name===name) return EMOTIONS[i];
+  return EMOTIONS[2];
+}
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function todayQuestion(){
+  var now = new Date();
+  var start = new Date(now.getFullYear(),0,0);
+  var day = Math.floor((now - start) / 86400000);
+  return QUESTIONS[day % QUESTIONS.length];
+}
+function fmtDate(iso){
+  var d = new Date(iso);
+  var days = ["일","월","화","수","목","금","토"];
+  return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+days[d.getDay()]+"요일";
+}
+function fmtDateShort(iso){
+  var d = new Date(iso);
+  return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
+}
+function isToday(iso){
+  var d = new Date(iso), n = new Date();
+  return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
+}
+var toastTimer = null;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+
+/* ================= navigation ================= */
+function go(next, id){
+  view = next;
+  if (id !== undefined) detailId = id;
+  render();
+  window.scrollTo(0,0);
+}
+function renderNav(){
+  var active = (view==="home"||view==="photo"||view==="emotion"||view==="memo"||view==="helper"||view==="complete") ? "home"
+             : view==="detail" ? "garden" : view;
+  document.getElementById("bottomNav").innerHTML = NAV.map(function(n){
+    return '<button type="button" class="nav-btn'+(active===n.id?" active":"")+'" data-nav="'+n.id+'" aria-label="'+n.label+' 화면으로 가기">'+n.icon+"<span>"+n.label+"</span></button>";
+  }).join("");
+  var btns = document.querySelectorAll("[data-nav]");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){ go(this.getAttribute("data-nav")); });
+  }
+}
+function footerHTML(){
+  return '<div class="footer">오늘, 내 마음 한 줄<br>공감인문학연구소 김숙남 강사</div>';
+}
+function stepsHTML(now){
+  var labels = ["사진","감정","마음","문장","저장"];
+  var html = '<div class="steps" aria-label="진행 단계">';
+  for (var i=0;i<labels.length;i++){
+    var cls = i+1<now ? "done" : i+1===now ? "now" : "";
+    html += '<div class="step '+cls+'">'+(i+1)+". "+labels[i]+"</div>";
+  }
+  return html + "</div>";
+}
+function flowHead(backView, now){
+  return '<div class="flow-head"><button type="button" class="back-btn" id="backBtn">‹ 뒤로</button></div>' + stepsHTML(now);
+}
+function bindBack(backView){
+  var b = document.getElementById("backBtn");
+  if (b) b.addEventListener("click", function(){ go(backView); });
+}
+
+/* ================= home ================= */
+function renderHome(app){
+  var now = new Date();
+  var inProgress = draft.photo || draft.emotion || draft.memo;
+  var todays = records.filter(function(r){ return isToday(r.date); });
+  var html = "";
+
+  html += '<div class="top-row"><div class="date-text">'+fmtDate(now.toISOString())+'</div>'
+        + '<button type="button" class="font-toggle" id="fontToggle" aria-pressed="'+settings.big+'"><span class="aa">가</span> 글씨 크게</button></div>';
+
+  html += '<section class="hero">'
+        + '<svg class="leaf" width="150" height="150" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22v-9M12 13C12 8.5 8.5 5.5 3.5 5.5c0 5 3 7.5 8.5 7.5ZM12 10.5C12 6 15.5 3 20.5 3c0 5-3 7.5-8.5 7.5Z"/></svg>'
+        + '<svg class="leaf2" width="110" height="110" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22v-9M12 13C12 8.5 8.5 5.5 3.5 5.5c0 5 3 7.5 8.5 7.5ZM12 10.5C12 6 15.5 3 20.5 3c0 5-3 7.5-8.5 7.5Z"/></svg>'
+        + '<h1>오늘, 내 마음은<br>어떤가요?</h1>'
+        + '<div class="question"><span class="q-label">오늘의 질문</span>'+esc(todayQuestion())+'</div>'
+        + '<button type="button" class="btn" id="startBtn">📷 '+(inProgress ? "이어서 기록하기" : "오늘의 사진 남기기")+'</button>'
+        + '</section>';
+
+  if (!settings.guideSeen){
+    html += '<section class="card guide"><h2>이렇게 사용해요</h2><ol>'
+          + '<li>오늘 마음에 남은 사진 한 장을 고르세요. 사진이 없어도 괜찮아요.</li>'
+          + '<li>지금 마음과 가까운 감정을 고르고, 한두 문장 적어 보세요.</li>'
+          + '<li>한 줄 문장을 완성하고, 사진에 글을 새겨 사진으로 저장해 보세요.</li></ol>'
+          + '<button type="button" class="btn secondary small" id="guideOk">알겠어요</button></section>';
+  }
+
+  if (todays.length){
+    var r = todays[0], em = emotionOf(r.emotion);
+    html += '<section class="card today-done">'
+          + (r.photo ? '<img src="'+r.photo+'" alt="오늘 남긴 사진">' : '<div class="thumb-fallback">'+em.emoji+'</div>')
+          + '<div><span class="chip">'+em.emoji+" "+esc(r.emotion)+'</span>'
+          + '<p><b>오늘의 한 줄</b></p><p>'+esc(r.line || r.memo)+'</p>'
+          + '<button type="button" class="link-btn" id="todayDetail">자세히 보기</button></div></section>';
+  }
+
+  html += '<p class="home-note">기록은 이 휴대폰 안에만 저장돼요.<br>다른 사람에게 자동으로 보내지지 않으니 안심하세요.</p>';
+  html += footerHTML();
+  app.innerHTML = html;
+
+  document.getElementById("fontToggle").addEventListener("click", function(){
+    settings.big = !settings.big;
+    saveJSON(SETTING_KEY, settings);
+    applyFontSize();
+    this.setAttribute("aria-pressed", settings.big);
+    toast(settings.big ? "글씨를 크게 했어요." : "글씨를 원래 크기로 했어요.");
+  });
+  document.getElementById("startBtn").addEventListener("click", function(){ go("photo"); });
+  var g = document.getElementById("guideOk");
+  if (g) g.addEventListener("click", function(){
+    settings.guideSeen = true; saveJSON(SETTING_KEY, settings); render();
+  });
+  var td = document.getElementById("todayDetail");
+  if (td) td.addEventListener("click", function(){ go("detail", todays[0].id); });
+}
+function applyFontSize(){
+  document.documentElement.classList.toggle("big", !!settings.big);
+}
+
+/* ================= photo ================= */
+function renderPhoto(app){
+  var html = flowHead("home", 1)
+    + '<h2 class="flow-title">오늘의 사진 한 장</h2>'
+    + '<p class="flow-sub">오늘 마음에 남은 장면을 사진으로 남겨 보세요. 사진 없이 계속해도 괜찮아요.</p>'
+    + '<div class="btn-row two">'
+    + '<button type="button" class="btn" id="cameraBtn">📷 사진 찍기</button>'
+    + '<button type="button" class="btn secondary" id="albumBtn">🖼 앨범에서 선택하기</button>'
+    + '</div>'
+    + '<div class="photo-preview">'
+    + (draft.photo
+        ? '<img src="'+draft.photo+'" alt="선택한 사진 미리보기">'
+        : '<div class="photo-empty"><span class="big-emoji">🌿</span>아직 선택한 사진이 없어요.<br>위 버튼을 눌러 사진을 골라 보세요.</div>')
+    + '</div>'
+    + '<div class="btn-row">'
+    + '<button type="button" class="btn accent" id="photoNext">다음으로 가기</button>'
+    + (draft.photo ? '<button type="button" class="btn secondary small" id="photoRemove">사진 지우고 계속하기</button>'
+                   : '<button type="button" class="link-btn" id="photoSkip" style="justify-self:center;">사진 없이 계속하기</button>')
+    + '</div>';
+  app.innerHTML = html;
+  bindBack("home");
+  document.getElementById("cameraBtn").addEventListener("click", function(){ document.getElementById("cameraInput").click(); });
+  document.getElementById("albumBtn").addEventListener("click", function(){ document.getElementById("albumInput").click(); });
+  document.getElementById("photoNext").addEventListener("click", function(){ go("emotion"); });
+  var rm = document.getElementById("photoRemove");
+  if (rm) rm.addEventListener("click", function(){ draft.photo = null; render(); });
+  var sk = document.getElementById("photoSkip");
+  if (sk) sk.addEventListener("click", function(){ go("emotion"); });
+}
+function handlePhotoFile(file){
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var img = new Image();
+    img.onload = function(){
+      var maxW = 800;
+      var scale = Math.min(1, maxW / img.width);
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      draft.photo = canvas.toDataURL("image/jpeg", 0.82);
+      toast("사진을 골랐어요.");
+      render();
+    };
+    img.onerror = function(){ toast("사진을 불러오지 못했어요. 다른 사진을 골라 주세요."); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ================= emotion ================= */
+function renderEmotion(app){
+  var html = flowHead("photo", 2)
+    + '<h2 class="flow-title">지금 어떤 마음인가요?</h2>'
+    + '<p class="flow-sub">정답은 없어요. 지금 마음과 가장 가까운 것을 하나 골라 주세요.</p>'
+    + '<div class="emotion-grid">';
+  EMOTIONS.forEach(function(em){
+    html += '<button type="button" class="emotion-btn'+(draft.emotion===em.name?" selected":"")+'" data-emotion="'+em.name+'" aria-label="'+em.name+' 선택">'
+          + '<span class="emo">'+em.emoji+'</span><span>'+em.name+'</span></button>';
+  });
+  html += "</div>";
+  app.innerHTML = html;
+  bindBack("photo");
+  var btns = app.querySelectorAll("[data-emotion]");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      draft.emotion = this.getAttribute("data-emotion");
+      draft.candidates = [];
+      go("memo");
+    });
+  }
+}
+
+/* ================= memo ================= */
+function renderMemo(app){
+  var em = emotionOf(draft.emotion);
+  var html = flowHead("emotion", 3)
+    + '<h2 class="flow-title">왜 이런 마음이 들었나요?</h2>'
+    + '<p class="flow-sub"><span class="chip">'+em.emoji+" "+esc(em.name)+'</span> &nbsp;오늘 있었던 일을 한두 문장으로 적어 보세요. 짧아도 괜찮아요.</p>'
+    + '<label class="field-label" for="memoInput">내 마음 적기</label>'
+    + '<textarea id="memoInput" placeholder="예: 오늘 산책하다가 꽃을 보니 마음이 편안해졌어요">'+esc(draft.memo)+'</textarea>'
+    + '<div class="btn-row">'
+    + '<button type="button" class="btn" id="memoHelp">✨ 문장 도움받기</button>'
+    + '<button type="button" class="btn secondary" id="memoNext">도움 없이 다음으로</button>'
+    + '</div>';
+  app.innerHTML = html;
+  bindBack("emotion");
+  function sync(){ draft.memo = document.getElementById("memoInput").value.trim(); }
+  document.getElementById("memoHelp").addEventListener("click", function(){ sync(); go("helper"); });
+  document.getElementById("memoNext").addEventListener("click", function(){
+    sync();
+    if (!draft.line) draft.line = draft.memo ? firstSentence(draft.memo) : em.lines[0];
+    if (!draft.seed) draft.seed = em.seed;
+    go("complete");
+  });
+}
+function firstSentence(text){
+  var m = text.split(/(?<=[.!?。])\s+/)[0];
+  return m.length > 80 ? m.slice(0,80) : m;
+}
+
+/* ================= helper ================= */
+function makeCandidates(){
+  var em = emotionOf(draft.emotion);
+  var memo = draft.memo.replace(/\s+/g," ").trim();
+  var list = [];
+  if (memo){
+    var particle = { "기쁨":"이", "설렘":"이", "평온":"이", "슬픔":"이", "외로움":"이", "감사":"가", "희망":"이", "허전함":"이" }[em.name] || "이";
+    list.push("「" + firstSentence(memo).replace(/[.!?。]+$/,"") + "」 오늘 내 마음에는 " + em.name + particle + " 머물러 있어요.");
+  }
+  list.push(em.lines[0]);
+  list.push(em.lines[1]);
+  if (memo && list.length < 3) list.push(em.lines[2]);
+  if (!memo) list.push(em.lines[2]);
+  return list.slice(0,3);
+}
+function renderHelper(app){
+  var em = emotionOf(draft.emotion);
+  if (!draft.candidates.length) draft.candidates = makeCandidates();
+  if (!draft.line) draft.line = draft.candidates[0];
+  if (!draft.seed) draft.seed = em.seed;
+
+  var html = flowHead("memo", 4)
+    + '<h2 class="flow-title">문장 도우미</h2>'
+    + '<p class="flow-sub">고르신 감정과 적어 주신 마음을 바탕으로 한 줄 문장을 제안해 드려요. 마음에 드는 것을 고르거나, 직접 고쳐 쓰셔도 돼요.</p>'
+    + '<h3 style="font-size:1.08rem;">오늘의 한 줄, 골라 보세요</h3>';
+  draft.candidates.forEach(function(c, i){
+    html += '<button type="button" class="candidate'+(draft.line===c?" selected":"")+'" data-candidate="'+i+'">'
+          + '<span class="pick">'+(draft.line===c ? "✓ 고른 문장" : (i+1)+"번 문장")+'</span>'+esc(c)+'</button>';
+  });
+  html += '<label class="field-label" for="lineInput">내 한 줄 문장 (직접 고칠 수 있어요)</label>'
+        + '<textarea id="lineInput" class="short">'+esc(draft.line)+'</textarea>';
+
+  html += '<div class="seed-box"><h3>🌱 디카시 씨앗 문장</h3>'
+        + '<p>사진과 함께 짧은 시로 자라날 수 있는 씨앗이에요. 그대로 두셔도, 고치셔도 돼요.</p>'
+        + '<textarea id="seedInput" class="short" aria-label="디카시 씨앗 문장">'+esc(draft.seed)+'</textarea></div>';
+
+  html += '<h3 style="font-size:1.15rem; margin-top:28px;">마음 돌보기 네 걸음</h3>'
+        + '<p class="muted" style="margin:6px 0 0;">천천히 하나씩, 한 줄씩만 적어 보세요. 비워 두셔도 괜찮아요.</p>';
+  CARE_STEPS.forEach(function(step, i){
+    var guide = step.guide;
+    if (i===0) guide = "지금 내 마음은 ‘"+em.name+"’이에요. " + guide;
+    html += '<div class="care-card"><h3><span class="num">'+(i+1)+'</span>'+step.title+'</h3>'
+          + '<p>'+esc(guide)+'</p>'
+          + '<textarea class="care-input" data-care="'+i+'" placeholder="'+esc(step.ph)+'" aria-label="'+step.title+' 한 줄">'+esc(draft.care[i])+'</textarea></div>';
+  });
+
+  html += '<div class="btn-row"><button type="button" class="btn accent" id="helperNext">완성된 기록 보기</button></div>';
+  app.innerHTML = html;
+  bindBack("memo");
+
+  var cands = app.querySelectorAll("[data-candidate]");
+  for (var i=0;i<cands.length;i++){
+    cands[i].addEventListener("click", function(){
+      draft.line = draft.candidates[Number(this.getAttribute("data-candidate"))];
+      syncHelper();
+      render();
+    });
+  }
+  function syncHelper(){
+    /* Keep seed/care edits when a candidate is picked; the picked candidate
+       itself becomes the line, so the line textarea must not overwrite it. */
+    var si = document.getElementById("seedInput");
+    if (si) draft.seed = si.value.trim();
+    var cares = app.querySelectorAll(".care-input");
+    cares.forEach(function(t){ draft.care[Number(t.getAttribute("data-care"))] = t.value.trim(); });
+  }
+  document.getElementById("helperNext").addEventListener("click", function(){
+    draft.line = document.getElementById("lineInput").value.trim();
+    draft.seed = document.getElementById("seedInput").value.trim();
+    var cares = app.querySelectorAll(".care-input");
+    cares.forEach(function(t){ draft.care[Number(t.getAttribute("data-care"))] = t.value.trim(); });
+    if (!draft.line){ toast("한 줄 문장을 적어 주세요."); return; }
+    go("complete");
+  });
+}
+
+/* ================= record card / complete / detail ================= */
+function recordCardHTML(r){
+  var em = emotionOf(r.emotion);
+  var html = '<article class="card record-card">';
+  if (r.photo) html += '<img class="rc-photo" src="'+r.photo+'" alt="기록 사진">';
+  html += '<div class="rc-body">'
+        + '<div class="rc-meta"><span>'+fmtDate(r.date)+'</span><span class="chip">'+em.emoji+" "+esc(r.emotion)+'</span></div>';
+  if (r.line) html += '<p class="rc-line">'+esc(r.line)+'</p>';
+  if (r.memo) html += '<p class="rc-memo">'+esc(r.memo)+'</p>';
+  if (r.seed) html += '<div class="rc-seed"><b>🌱 디카시 씨앗</b>'+esc(r.seed).replace(/\n/g,"<br>")+'</div>';
+  var care = (r.care||[]).map(function(c,i){ return c ? {t:CARE_STEPS[i].title, v:c} : null; }).filter(Boolean);
+  if (care.length){
+    html += '<ul class="rc-care">' + care.map(function(c){
+      return "<li><b>"+c.t+"</b> — "+esc(c.v)+"</li>";
+    }).join("") + "</ul>";
+  }
+  html += "</div></article>";
+  return html;
+}
+function draftAsRecord(){
+  return {
+    id: draft.savedId || "draft",
+    date: new Date().toISOString(),
+    photo: draft.photo, emotion: draft.emotion || "평온",
+    memo: draft.memo, line: draft.line, seed: draft.seed, care: draft.care.slice()
+  };
+}
+function recordText(r){
+  var em = emotionOf(r.emotion);
+  var lines = ["🌿 오늘, 내 마음 한 줄", fmtDate(r.date), "감정: " + em.emoji + " " + r.emotion, ""];
+  if (r.line) lines.push("「" + r.line + "」", "");
+  if (r.memo) lines.push(r.memo, "");
+  if (r.seed) lines.push("🌱 디카시 씨앗: " + r.seed.replace(/\s*\/\s*/g," / "), "");
+  (r.care||[]).forEach(function(c,i){ if (c) lines.push("· " + CARE_STEPS[i].title + ": " + c); });
+  lines.push("", "— 공감인문학연구소 김숙남 강사 수업 기록");
+  return lines.join("\n");
+}
+var previewTextMode = null; /* "seed" | "line" */
+var shareCanvasCache = null;
+function defaultTextMode(r){ return r.seed ? "seed" : "line"; }
+function sendBoxHTML(r){
+  var mode = previewTextMode || defaultTextMode(r);
+  var hasBoth = !!(r.seed && r.line && r.seed !== r.line);
+  var html = '<section class="card send-box"><h2>사진에 글 새겨 저장하기</h2>'
+       + '<p>' + (r.photo
+           ? '올리신 사진 위에 글이 새겨진 완성 모습이에요. 미리보기로 확인하신 뒤 저장해 주세요.'
+           : '사진이 없어서 예쁜 배경 카드에 글을 넣어 드려요. 미리보기로 확인하신 뒤 저장해 주세요.')
+       + '</p>';
+  if (hasBoth){
+    html += '<div class="text-choice" role="group" aria-label="사진에 새길 글 고르기">'
+          + '<button type="button" data-text-mode="seed" class="'+(mode==="seed"?"selected":"")+'" aria-pressed="'+(mode==="seed")+'">🌱 디카시 새기기</button>'
+          + '<button type="button" data-text-mode="line" class="'+(mode==="line"?"selected":"")+'" aria-pressed="'+(mode==="line")+'">✍️ 한 줄 문장 새기기</button>'
+          + '</div>';
+  }
+  html += '<div class="preview-wrap">'
+       + '<img id="photoCardPreview" alt="글이 새겨진 완성 미리보기">'
+       + '<p class="preview-note" id="previewNote">미리보기를 만들고 있어요…</p>'
+       + '</div>'
+       + '<div class="btn-row">'
+       + '<button type="button" class="btn accent" id="imageBtn">📷 사진에 글 새겨 저장하기</button>'
+       + '<button type="button" class="btn" id="copyBtn">📋 기록 글 복사하기</button>'
+       + '<button type="button" class="btn secondary" id="shareBtn">💬 공유하기 (카카오톡 등)</button>'
+       + '</div></section>';
+  return html;
+}
+function bindSendBox(getRecord){
+  var copyBtn = document.getElementById("copyBtn");
+  if (!copyBtn) return;
+  var r0 = getRecord();
+  if (!previewTextMode) previewTextMode = defaultTextMode(r0);
+  function refreshPreview(){
+    buildShareCanvas(getRecord(), previewTextMode, function(canvas){
+      shareCanvasCache = canvas;
+      var img = document.getElementById("photoCardPreview");
+      var note = document.getElementById("previewNote");
+      if (!img) return;
+      img.src = canvas.toDataURL("image/jpeg", 0.92);
+      if (note) note.textContent = "이 모습 그대로 저장돼요. 미리보기 사진을 길게 눌러 저장하셔도 돼요.";
+    });
+  }
+  var modeBtns = document.querySelectorAll("[data-text-mode]");
+  for (var i=0;i<modeBtns.length;i++){
+    modeBtns[i].addEventListener("click", function(){
+      previewTextMode = this.getAttribute("data-text-mode");
+      for (var j=0;j<modeBtns.length;j++){
+        var on = modeBtns[j] === this;
+        modeBtns[j].classList.toggle("selected", on);
+        modeBtns[j].setAttribute("aria-pressed", on);
+      }
+      refreshPreview();
+    });
+  }
+  refreshPreview();
+  copyBtn.addEventListener("click", function(){ copyText(recordText(getRecord())); });
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var text = recordText(getRecord());
+    if (navigator.share){
+      navigator.share({ title:"오늘, 내 마음 한 줄", text:text }).catch(function(){});
+    } else {
+      copyText(text, "이 기기에서는 공유가 안 돼서, 글을 복사해 드렸어요. 붙여 넣어 보내 주세요.");
+    }
+  });
+  document.getElementById("imageBtn").addEventListener("click", function(){
+    var r = getRecord();
+    buildShareCanvas(r, previewTextMode || defaultTextMode(r), function(canvas){
+      shareCanvasCache = canvas;
+      downloadCanvas(canvas, r);
+    });
+  });
+}
+function downloadCanvas(canvas, r){
+  canvas.toBlob(function(blob){
+    if (!blob){ toast("이미지를 만들지 못했어요. 미리보기 사진을 길게 눌러 저장해 주세요."); return; }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".png";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    toast("사진에 글을 새겨 저장했어요. 사진첩이나 다운로드 폴더에서 확인해 주세요.");
+  }, "image/png");
+}
+function copyText(text, okMsg){
+  function done(){ toast(okMsg || "복사했어요. 원하는 곳에 붙여 넣어 주세요."); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); done(); }
+  catch(e){ toast("복사가 안 됐어요. 글을 길게 눌러 직접 복사해 주세요."); }
+  document.body.removeChild(ta);
+}
+
+function renderComplete(app){
+  var r = draftAsRecord();
+  var saved = !!draft.savedId;
+  var html = flowHead("helper", 5)
+    + '<h2 class="flow-title">오늘의 기록이 완성됐어요</h2>'
+    + '<p class="flow-sub">마음에 드시면 마음정원에 저장해 주세요.</p>'
+    + recordCardHTML(r)
+    + '<div class="btn-row">'
+    + (saved
+        ? '<button type="button" class="btn" disabled>✓ 마음정원에 저장됐어요</button>'
+        : '<button type="button" class="btn accent" id="saveBtn">🌳 내 마음정원에 저장하기</button>')
+    + '</div>';
+  html += sendBoxHTML(r);
+  if (saved){
+    html += '<div class="btn-row two">'
+          + '<button type="button" class="btn secondary" id="goGarden">마음정원 보기</button>'
+          + '<button type="button" class="btn secondary" id="newRecord">새 기록 시작하기</button>'
+          + '</div>';
+  }
+  html += footerHTML();
+  app.innerHTML = html;
+  bindBack("helper");
+  var saveBtn = document.getElementById("saveBtn");
+  if (saveBtn) saveBtn.addEventListener("click", function(){
+    var rec = draftAsRecord();
+    rec.id = "r" + Date.now();
+    records.unshift(rec);
+    if (!saveJSON(STORE_KEY, records)){
+      records.shift();
+      toast("저장 공간이 부족해요. 오래된 기록을 지우고 다시 시도해 주세요.");
+      return;
+    }
+    draft.savedId = rec.id;
+    toast("마음정원에 저장했어요. 🌳");
+    render();
+  });
+  bindSendBox(function(){
+      return (draft.savedId && records.find(function(x){ return x.id===draft.savedId; })) || draftAsRecord();
+    });
+  if (saved){
+    document.getElementById("goGarden").addEventListener("click", function(){ draft = freshDraft(); previewTextMode = null; go("garden"); });
+    document.getElementById("newRecord").addEventListener("click", function(){ draft = freshDraft(); previewTextMode = null; go("photo"); });
+  }
+}
+
+function renderDetail(app){
+  var r = records.find(function(x){ return x.id===detailId; });
+  if (!r){ go("garden"); return; }
+  var html = '<div class="flow-head"><button type="button" class="back-btn" id="backBtn">‹ 뒤로</button></div>'
+    + '<h2 class="page-title">마음 기록</h2>'
+    + '<p class="page-sub">'+fmtDate(r.date)+'의 기록이에요.</p>'
+    + recordCardHTML(r)
+    + sendBoxHTML(r)
+    + '<div class="btn-row"><button type="button" class="btn secondary" id="deleteBtn" style="color:var(--danger);">이 기록 지우기</button></div>'
+    + footerHTML();
+  app.innerHTML = html;
+  document.getElementById("backBtn").addEventListener("click", function(){ go("garden"); });
+  bindSendBox(function(){ return r; });
+  document.getElementById("deleteBtn").addEventListener("click", function(){
+    showConfirm("이 기록을 지울까요?", "지운 기록은 되돌릴 수 없어요.", "지우기", function(){
+      records = records.filter(function(x){ return x.id!==r.id; });
+      saveJSON(STORE_KEY, records);
+      toast("기록을 지웠어요.");
+      go("garden");
+    });
+  });
+}
+function showConfirm(title, body, okLabel, onOk){
+  var root = document.getElementById("modalRoot");
+  root.innerHTML = '<div class="modal-backdrop"><div class="modal" role="alertdialog" aria-label="'+esc(title)+'">'
+    + '<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>'
+    + '<div class="btn-row two">'
+    + '<button type="button" class="btn secondary" id="modalCancel">취소</button>'
+    + '<button type="button" class="btn danger" id="modalOk">'+esc(okLabel)+'</button>'
+    + '</div></div></div>';
+  document.getElementById("modalCancel").addEventListener("click", function(){ root.innerHTML=""; });
+  document.getElementById("modalOk").addEventListener("click", function(){ root.innerHTML=""; onOk(); });
+}
+
+/* ================= garden / dikasi / month ================= */
+function renderGarden(app){
+  var html = '<h2 class="page-title">🌳 나의 마음정원</h2>'
+    + '<p class="page-sub">날짜별로 모아 둔 내 마음 기록이에요. 눌러서 자세히 볼 수 있어요.</p>';
+  if (!records.length){
+    html += '<div class="card empty"><span class="big-emoji">🌱</span>'
+          + '<p><b>아직 기록이 없어요.</b></p>'
+          + '<p>오늘의 사진 한 장으로 첫 기록을 남겨 보세요.</p>'
+          + '<div class="btn-row"><button type="button" class="btn" id="emptyStart">오늘의 기록 시작하기</button></div></div>';
+  } else {
+    records.forEach(function(r){
+      var em = emotionOf(r.emotion);
+      html += '<button type="button" class="record-item" data-record="'+r.id+'">'
+            + (r.photo ? '<img src="'+r.photo+'" alt="">' : '<span class="thumb-fallback">'+em.emoji+'</span>')
+            + '<span><span class="ri-date">'+fmtDateShort(r.date)+" · "+em.emoji+" "+esc(r.emotion)+'</span>'
+            + '<span class="ri-line" style="display:block;">'+esc(r.line || r.memo || "마음 기록")+'</span></span></button>';
+    });
+  }
+  html += footerHTML();
+  app.innerHTML = html;
+  var es = document.getElementById("emptyStart");
+  if (es) es.addEventListener("click", function(){ go("photo"); });
+  var items = app.querySelectorAll("[data-record]");
+  for (var i=0;i<items.length;i++){
+    items[i].addEventListener("click", function(){ go("detail", this.getAttribute("data-record")); });
+  }
+}
+function renderDikasi(app){
+  var list = records.filter(function(r){ return r.seed || r.line; });
+  var html = '<h2 class="page-title">📖 나의 디카시</h2>'
+    + '<p class="page-sub">사진과 함께 자라난 디카시 씨앗과 한 줄 문장을 모아 봤어요. 눌러서 사진에 글을 새겨 저장할 수 있어요.</p>';
+  if (!list.length){
+    html += '<div class="card empty"><span class="big-emoji">🌱</span>'
+          + '<p><b>아직 디카시 씨앗이 없어요.</b></p>'
+          + '<p>오늘의 기록을 남기면 씨앗 문장이 이곳에 모여요.</p>'
+          + '<div class="btn-row"><button type="button" class="btn" id="emptyStart">오늘의 기록 시작하기</button></div></div>';
+  } else {
+    list.forEach(function(r){
+      var em = emotionOf(r.emotion);
+      html += '<button type="button" class="dikasi-item" data-record="'+r.id+'">'
+            + (r.photo ? '<img src="'+r.photo+'" alt="">' : "")
+            + '<span class="dk-seed" style="display:block;">'+esc(r.seed || r.line).replace(/\n/g,"<br>")+'</span>'
+            + '<span class="dk-meta" style="display:block;">'+fmtDateShort(r.date)+" · "+em.emoji+" "+esc(r.emotion)+'</span></button>';
+    });
+  }
+  html += footerHTML();
+  app.innerHTML = html;
+  var es = document.getElementById("emptyStart");
+  if (es) es.addEventListener("click", function(){ go("photo"); });
+  var items = app.querySelectorAll("[data-record]");
+  for (var i=0;i<items.length;i++){
+    items[i].addEventListener("click", function(){ go("detail", this.getAttribute("data-record")); });
+  }
+}
+function renderMonth(app){
+  var cutoff = Date.now() - 30*86400000;
+  var recent = records.filter(function(r){ return new Date(r.date).getTime() >= cutoff; });
+  var counts = {};
+  EMOTIONS.forEach(function(em){ counts[em.name] = 0; });
+  recent.forEach(function(r){ if (counts[r.emotion] !== undefined) counts[r.emotion]++; });
+  var max = Math.max.apply(null, EMOTIONS.map(function(em){ return counts[em.name]; }).concat([1]));
+  var top = null;
+  EMOTIONS.forEach(function(em){ if (counts[em.name] > 0 && (!top || counts[em.name] > counts[top.name])) top = em; });
+
+  var html = '<h2 class="page-title">🌙 한 달의 나</h2>'
+    + '<p class="page-sub">최근 30일 동안 남긴 기록 '+recent.length+'개를 감정별로 모아 봤어요.</p>';
+  if (!recent.length){
+    html += '<div class="card empty"><span class="big-emoji">🌙</span>'
+          + '<p><b>최근 30일 기록이 아직 없어요.</b></p>'
+          + '<p>하루 한 줄씩 쌓이면, 한 달 뒤 내 마음의 흐름이 보여요.</p>'
+          + '<div class="btn-row"><button type="button" class="btn" id="emptyStart">오늘의 기록 시작하기</button></div></div>';
+  } else {
+    html += '<section class="card">';
+    EMOTIONS.forEach(function(em){
+      var c = counts[em.name];
+      html += '<div class="bar-row"><span>'+em.emoji+" "+em.name+'</span>'
+            + '<span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.round(c/max*100)+'%;background:'+em.color+';"></span></span>'
+            + '<span class="bar-count">'+c+'회</span></div>';
+    });
+    html += "</section>";
+    if (top){
+      html += '<section class="cheer"><p><b>'+top.emoji+" "+top.name+'</b> — '+esc(top.cheer)+'</p></section>';
+    }
+  }
+  html += footerHTML();
+  app.innerHTML = html;
+  var es = document.getElementById("emptyStart");
+  if (es) es.addEventListener("click", function(){ go("photo"); });
+}
+
+/* ================= card image ================= */
+function wrapText(ctx, text, maxWidth){
+  var lines = [];
+  String(text).split("\n").forEach(function(paragraph){
+    var words = paragraph.split(/\s+/).filter(Boolean);
+    if (!words.length){ lines.push(""); return; }
+    var line = "";
+    words.forEach(function(word){
+      /* a single word longer than the line is broken by character */
+      while (ctx.measureText(word).width > maxWidth && word.length > 1){
+        var cut = word.length - 1;
+        while (cut > 1 && ctx.measureText(word.slice(0, cut)).width > maxWidth) cut--;
+        if (line){ lines.push(line); line = ""; }
+        lines.push(word.slice(0, cut));
+        word = word.slice(cut);
+      }
+      var test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = word;
+      } else line = test;
+    });
+    if (line) lines.push(line);
+  });
+  return lines;
+}
+function fitText(ctx, text, maxWidth, startSize, minSize, maxLines){
+  var size = startSize, lines = [];
+  while (size >= minSize){
+    ctx.font = "bold " + size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+    lines = wrapText(ctx, text, maxWidth).filter(function(l){ return l.trim() !== ""; });
+    if (lines.length <= maxLines) break;
+    size -= 4;
+  }
+  if (size < minSize) size = minSize;
+  ctx.font = "bold " + size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  lines = wrapText(ctx, text, maxWidth).filter(function(l){ return l.trim() !== ""; });
+  return { size:size, lines:lines, lineHeight:Math.round(size*1.45) };
+}
+function mainTextOf(r, mode){
+  var t = (mode === "line" ? (r.line || r.seed) : (r.seed || r.line)) || r.memo || "";
+  return String(t).replace(/\s*\/\s*/g, "\n").trim();
+}
+function buildShareCanvas(r, mode, done){
+  if (r.photo){
+    var img = new Image();
+    img.onload = function(){ done(drawPhotoCard(r, mode, img)); };
+    img.onerror = function(){ done(drawBackgroundCard(r, mode)); };
+    img.src = r.photo;
+  } else {
+    done(drawBackgroundCard(r, mode));
+  }
+}
+function drawPhotoCard(r, mode, img){
+  var W = 1080;
+  var H = Math.round(W * img.height / img.width);
+  H = Math.max(900, Math.min(1440, H));
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  var em = emotionOf(r.emotion);
+
+  /* photo fills the whole image (cover crop, centred) */
+  var scale = Math.max(W/img.width, H/img.height);
+  var dw = img.width*scale, dh = img.height*scale;
+  ctx.drawImage(img, (W-dw)/2, (H-dh)/2, dw, dh);
+
+  var text = mainTextOf(r, mode);
+  var fitted = fitText(ctx, text, W-150, mode==="seed" ? 66 : 58, 34, 4);
+  var metaH = 44, creditH = 40;
+  var bandH = 52 + fitted.lines.length*fitted.lineHeight + 30 + metaH + creditH + 44;
+  /* never let the band swallow more than 58% of the photo */
+  if (bandH > H*0.58){
+    fitted = fitText(ctx, text, W-150, 44, 30, 5);
+    bandH = 44 + fitted.lines.length*fitted.lineHeight + 24 + metaH + creditH + 38;
+  }
+  var bandY = H - bandH;
+
+  /* soft fade into the translucent dark band */
+  var grad = ctx.createLinearGradient(0, bandY-150, 0, bandY+40);
+  grad.addColorStop(0, "rgba(16,26,20,0)");
+  grad.addColorStop(1, "rgba(16,26,20,0.66)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, bandY-150, W, 190);
+  ctx.fillStyle = "rgba(16,26,20,0.66)";
+  ctx.fillRect(0, bandY+40, W, H-bandY-40);
+
+  ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(0,0,0,0.45)";
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold " + fitted.size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  var y = bandY + 52 + fitted.size;
+  fitted.lines.forEach(function(line){
+    ctx.fillText(line, W/2, y);
+    y += fitted.lineHeight;
+  });
+  y += 18;
+  ctx.shadowBlur = 6;
+  ctx.fillStyle = "rgba(255,255,255,0.94)";
+  ctx.font = "36px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  ctx.fillText(fmtDateShort(r.date) + "  ·  " + em.emoji + " " + r.emotion, W/2, y);
+  y += creditH;
+  ctx.fillStyle = "rgba(255,255,255,0.82)";
+  ctx.font = "31px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  ctx.fillText("공감인문학연구소 김숙남 강사", W/2, y);
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  return canvas;
+}
+function drawBackgroundCard(r, mode){
+  var W = 1080, H = 1350;
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  var em = emotionOf(r.emotion);
+
+  var grad = ctx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, "#dcebe0");
+  grad.addColorStop(0.55, "#eef3ec");
+  grad.addColorStop(1, "#f7ead9");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = "#2e6b4f"; ctx.fillRect(0,0,W,150);
+  ctx.fillStyle = "#ffffff";
+  ctx.textAlign = "center";
+  ctx.font = "bold 52px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+  ctx.fillText("🌿 오늘, 내 마음 한 줄", W/2, 98);
+
+  /* white inner card */
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(64, 214, W-128, H-380, 36); else ctx.rect(64, 214, W-128, H-380);
+  ctx.fill();
+
+  ctx.font = "130px sans-serif";
+  ctx.fillText(em.emoji, W/2, 430);
+
+  var text = mainTextOf(r, mode);
+  var fitted = fitText(ctx, text, W-260, 62, 34, 5);
+  ctx.fillStyle = "#22312a";
+  ctx.font = "bold " + fitted.size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  var y = 560;
+  fitted.lines.forEach(function(line){ ctx.fillText(line, W/2, y); y += fitted.lineHeight; });
+
+  /* the other text, smaller, when both exist */
+  var other = (mode === "seed" ? r.line : r.seed);
+  if (other && other !== text && y < H-420){
+    y += 26;
+    ctx.fillStyle = "#d96f4e";
+    ctx.font = "bold 36px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+    ctx.fillText(mode === "seed" ? "✍️ 오늘의 한 줄" : "🌱 디카시 씨앗", W/2, y); y += 58;
+    ctx.fillStyle = "#41544a";
+    ctx.font = "40px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+    wrapText(ctx, String(other).replace(/\s*\/\s*/g,"\n"), W-280).slice(0,3).forEach(function(line){
+      ctx.fillText(line, W/2, y); y += 58;
+    });
+  }
+  ctx.fillStyle = "#5a6d61";
+  ctx.font = "38px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+  ctx.fillText(fmtDate(r.date) + "  ·  " + em.emoji + " " + r.emotion, W/2, H-196);
+  ctx.font = "34px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
+  ctx.fillText("공감인문학연구소 김숙남 강사", W/2, H-138);
+  return canvas;
+}
+
+/* ================= render ================= */
+function render(){
+  var app = document.getElementById("app");
+  renderNav();
+  if (view==="home") renderHome(app);
+  else if (view==="photo") renderPhoto(app);
+  else if (view==="emotion") renderEmotion(app);
+  else if (view==="memo") renderMemo(app);
+  else if (view==="helper") renderHelper(app);
+  else if (view==="complete") renderComplete(app);
+  else if (view==="garden") renderGarden(app);
+  else if (view==="detail") renderDetail(app);
+  else if (view==="dikasi") renderDikasi(app);
+  else if (view==="month") renderMonth(app);
+}
+
+document.getElementById("cameraInput").addEventListener("change", function(){
+  handlePhotoFile(this.files && this.files[0]);
+  this.value = "";
+});
+document.getElementById("albumInput").addEventListener("change", function(){
+  handlePhotoFile(this.files && this.files[0]);
+  this.value = "";
+});
+
+applyFontSize();
+render();
+</script>
+</body>
+</html>
