@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>오늘, 내 마음 한 줄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#eef3ec; --surface:#ffffff; --surface2:#f4f8f1; --ink:#22312a; --sub:#5a6d61;
@@ -174,8 +177,12 @@
   .send-box{margin-top:20px;}
   .text-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px;}
   .text-choice.three{grid-template-columns:repeat(3,1fr); margin:8px 0 6px;}
+  .text-choice.four{grid-template-columns:1fr 1fr; margin:8px 0 6px;}
   .text-choice button{min-height:64px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1.05rem; line-height:1.35;}
-  .text-choice button small{display:block; font-size:.82rem; font-weight:600; opacity:.75; margin-top:2px;}
+  .text-choice.four button{min-height:124px; padding:14px 10px 12px; border-radius:16px;}
+  .text-choice button .choice-sample{display:block; line-height:1.25;}
+  .text-choice button .choice-example{display:block; line-height:1.3; margin-top:2px; opacity:.92;}
+  .text-choice button small{display:block; font-size:.85rem; font-weight:600; opacity:.75; margin-top:6px;}
   .choice-label{margin:18px 0 0 !important; font-weight:800; color:var(--ink) !important;}
   .text-choice button.selected{border-color:var(--primary); background:var(--primary-soft); color:var(--primary);}
   @media (prefers-color-scheme: dark){ .text-choice button.selected{color:#bfe3cc;} }
@@ -805,39 +812,65 @@ function recordText(r){
   return lines.join("\n");
 }
 var previewTextMode = null; /* "seed" | "line" */
+var previewSeq = 0;
 var shareCanvasCache = null;
 var shareFileCache = { sig:null, file:null };
 var textSizeMode = settings.textSize || "large";   /* normal | large | xlarge */
-var textFontMode = settings.textFont || "gothic";  /* gothic | myeongjo | hand */
+var textFontMode = settings.textFont || "gothic";  /* gothic | hand | brush | display */
 var TEXT_SIZES = [
   { id:"normal", label:"보통" },
   { id:"large",  label:"크게" },
   { id:"xlarge", label:"아주 크게" }
 ];
+/* Web fonts (Google Fonts) so the four styles look clearly different on
+   every phone. Each stack ends with device fonts, so if the web font
+   cannot load (no internet), the text still shows in a basic font. */
 var TEXT_FONTS = [
-  { id:"gothic",   label:"고딕",   sub:"또렷한 글씨",
-    css:"'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif", weight:"bold" },
-  { id:"myeongjo", label:"명조",   sub:"책 같은 글씨",
-    css:"'Noto Serif KR','AppleMyungjo','Batang','Nanum Myeongjo',Georgia,serif", weight:"bold" },
-  { id:"hand",     label:"손글씨", sub:"손글씨 느낌",
-    css:"'Nanum Pen Script','Nanum Brush Script','Segoe Print','Bradley Hand','Comic Sans MS',cursive", weight:"bold" }
+  { id:"gothic",  label:"고딕",   sub:"또렷한 기본 글씨",
+    family:"Noto Sans KR", weight:"700", scale:1, lineHeight:1.45,
+    sampleSize:"1.45rem", exampleSize:"1.08rem",
+    css:"'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif" },
+  { id:"hand",    label:"손글씨", sub:"동글동글한 글씨",
+    family:"Gaegu", weight:"700", scale:1.14, lineHeight:1.38,
+    sampleSize:"1.85rem", exampleSize:"1.32rem",
+    css:"'Gaegu','Nanum Pen Script','Apple SD Gothic Neo',cursive" },
+  { id:"brush",   label:"필기체", sub:"붓으로 쓴 듯한 글씨",
+    family:"Nanum Brush Script", weight:"400", scale:1.3, lineHeight:1.32,
+    sampleSize:"2.05rem", exampleSize:"1.5rem",
+    css:"'Nanum Brush Script','Nanum Pen Script','Apple SD Gothic Neo',cursive" },
+  { id:"display", label:"장식체", sub:"굵고 개성 있는 글씨",
+    family:"Black Han Sans", weight:"400", scale:1.02, lineHeight:1.36,
+    sampleSize:"1.6rem", exampleSize:"1.18rem",
+    css:"'Black Han Sans','Noto Sans KR','Apple SD Gothic Neo',sans-serif" }
 ];
 function fontSpecOf(id){
   for (var i=0;i<TEXT_FONTS.length;i++) if (TEXT_FONTS[i].id===id) return TEXT_FONTS[i];
   return TEXT_FONTS[0];
 }
+/* an older saved choice (e.g. 명조) no longer exists: fall back to 고딕 */
+if (fontSpecOf(textFontMode).id !== textFontMode) textFontMode = "gothic";
 function defaultTextMode(r){ return r.seed ? "seed" : "line"; }
 function shareSig(r, mode){
   return [mode, textSizeMode, textFontMode, r.line||"", r.seed||"", r.emotion||"", r.date||"",
           r.photo ? r.photo.length + ":" + r.photo.slice(0,64) : ""].join("|");
 }
 function choiceGroupHTML(attr, items, current, ariaLabel, withSub){
-  var html = '<div class="text-choice three" role="group" aria-label="'+ariaLabel+'">';
+  var cols = items.length === 4 ? "four" : "three";
+  var html = '<div class="text-choice '+cols+'" role="group" aria-label="'+ariaLabel+'">';
   items.forEach(function(it){
     var on = current === it.id;
-    var style = it.css ? ' style="font-family:'+it.css.replace(/"/g,"&quot;")+';"' : "";
-    html += '<button type="button" data-'+attr+'="'+it.id+'" class="'+(on?"selected":"")+'" aria-pressed="'+on+'"'+style+'>'
-          + it.label + (withSub && it.sub ? '<small>'+it.sub+'</small>' : '') + '</button>';
+    var inner;
+    if (it.css){
+      /* the button itself is written in that font, so the shape is
+         visible before choosing */
+      var base = "font-family:"+it.css.replace(/"/g,"&quot;")+";font-weight:"+it.weight+";";
+      inner = '<span class="choice-sample" style="'+base+'font-size:'+it.sampleSize+';">'+it.label+'</span>'
+            + '<span class="choice-example" style="'+base+'font-size:'+it.exampleSize+';">마음 한 줄</span>';
+    } else {
+      inner = it.label;
+    }
+    html += '<button type="button" data-'+attr+'="'+it.id+'" class="'+(on?"selected":"")+'" aria-pressed="'+on+'" aria-label="'+it.label+(it.sub ? " — "+it.sub : "")+'">'
+          + inner + (withSub && it.sub ? '<small>'+it.sub+'</small>' : '') + '</button>';
   });
   return html + '</div>';
 }
@@ -899,7 +932,9 @@ function bindSendBox(getRecord, onEdit){
     var r = getRecord();
     var mode = previewTextMode || defaultTextMode(r);
     var sig = shareSig(r, mode);
+    var seq = ++previewSeq;
     buildShareCanvas(r, mode, function(canvas){
+      if (seq !== previewSeq) return; /* a newer preview is already on its way */
       shareCanvasCache = canvas;
       var img = document.getElementById("photoCardPreview");
       var note = document.getElementById("previewNote");
@@ -1274,7 +1309,11 @@ function textSizePreset(){
     large: { seed:86,  line:78, card:80, min:40 },
     xlarge:{ seed:106, line:96, card:98, min:46 }
   };
-  return presets[textSizeMode] || presets.large;
+  var p = presets[textSizeMode] || presets.large;
+  /* 손글씨·필기체 look smaller at the same size, so scale them up */
+  var s = fontSpecOf(textFontMode).scale || 1;
+  return { seed:Math.round(p.seed*s), line:Math.round(p.line*s),
+           card:Math.round(p.card*s), min:Math.round(p.min*s) };
 }
 function fitText(ctx, text, maxWidth, startSize, minSize, maxLines){
   var size = startSize, lines = [];
@@ -1287,21 +1326,46 @@ function fitText(ctx, text, maxWidth, startSize, minSize, maxLines){
   if (size < minSize) size = minSize;
   ctx.font = canvasFont(size);
   lines = wrapText(ctx, text, maxWidth).filter(function(l){ return l.trim() !== ""; });
-  return { size:size, lines:lines, lineHeight:Math.round(size*1.45) };
+  return { size:size, lines:lines,
+           lineHeight:Math.round(size*(fontSpecOf(textFontMode).lineHeight || 1.45)) };
 }
 function mainTextOf(r, mode){
   var t = (mode === "line" ? (r.line || r.seed) : (r.seed || r.line)) || r.memo || "";
   return String(t).replace(/\s*\/\s*/g, "\n").trim();
 }
+/* Canvas only uses a web font once it has loaded, so wait for the chosen
+   font before drawing. Korean web fonts are split into glyph subsets, so
+   load with the actual text that will be drawn — loading with a sample
+   phrase would leave other syllables in the device font. If it cannot
+   load (offline, slow network), draw anyway after a short wait and the
+   device font takes over. */
+function ensureFontLoaded(text, done){
+  var spec = fontSpecOf(textFontMode);
+  if (!document.fonts || !document.fonts.load || !spec.family){ done(); return; }
+  var finished = false;
+  function finish(){ if (!finished){ finished = true; done(); } }
+  var timer = setTimeout(finish, 2500);
+  try {
+    document.fonts.load(spec.weight + ' 80px "' + spec.family + '"',
+                        text || "오늘 내 마음 한 줄")
+      .then(function(){ clearTimeout(timer); finish(); },
+            function(){ clearTimeout(timer); finish(); });
+  } catch(e){ clearTimeout(timer); finish(); }
+}
 function buildShareCanvas(r, mode, done){
-  if (r.photo){
-    var img = new Image();
-    img.onload = function(){ done(drawPhotoCard(r, mode, img)); };
-    img.onerror = function(){ done(drawBackgroundCard(r, mode)); };
-    img.src = r.photo;
-  } else {
-    done(drawBackgroundCard(r, mode));
-  }
+  var drawnText = [mainTextOf(r, mode), r.line || "", r.seed || "",
+                   fmtDate(r.date), r.emotion || "",
+                   "공감인문학연구소 김숙남 강사"].join(" ");
+  ensureFontLoaded(drawnText, function(){
+    if (r.photo){
+      var img = new Image();
+      img.onload = function(){ done(drawPhotoCard(r, mode, img)); };
+      img.onerror = function(){ done(drawBackgroundCard(r, mode)); };
+      img.src = r.photo;
+    } else {
+      done(drawBackgroundCard(r, mode));
+    }
+  });
 }
 function drawPhotoCard(r, mode, img){
   var W = 1080;
