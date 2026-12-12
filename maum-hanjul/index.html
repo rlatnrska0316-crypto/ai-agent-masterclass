@@ -104,6 +104,12 @@
   .guide li{margin:6px 0;}
   .guide .btn{margin-top:14px;}
   .home-note{margin-top:18px; text-align:center; color:var(--sub); font-size:.95rem;}
+  .app-share{margin-top:22px; padding:22px; text-align:center;}
+  .app-share h2{font-size:1.18rem; margin-bottom:6px;}
+  .app-share p{margin:0 0 16px; color:var(--sub);}
+  .app-share .btn{min-height:68px; font-size:1.18rem;}
+  .app-share-status{margin:14px 0 0 !important; font-weight:700; color:var(--ink) !important;}
+  .app-share-status:empty{display:none;}
   .today-done{margin-top:18px; display:flex; gap:14px; align-items:center;}
   .today-done img{width:72px; height:72px; object-fit:cover; border-radius:14px; flex:none;}
   .today-done .thumb-fallback{width:72px; height:72px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2rem; flex:none;}
@@ -494,6 +500,10 @@ function renderHome(app){
   }
 
   html += '<p class="home-note">기록은 이 휴대폰 안에만 저장돼요.<br>다른 사람에게 자동으로 보내지지 않으니 안심하세요.</p>';
+  html += '<section class="card app-share"><h2>앱 나누기</h2>'
+        + '<p>마음에 드는 분께 이 앱을 나눠 주세요.</p>'
+        + '<button type="button" class="btn" id="appShareBtn">💌 앱 공유하기</button>'
+        + '<p class="app-share-status" id="appShareStatus" role="status" aria-live="polite"></p></section>';
   html += footerHTML();
   app.innerHTML = html;
 
@@ -511,6 +521,47 @@ function renderHome(app){
   });
   var td = document.getElementById("todayDetail");
   if (td) td.addEventListener("click", function(){ go("detail", todays[0].id); });
+  document.getElementById("appShareBtn").addEventListener("click", shareApp);
+}
+var APP_SHARE_URL = "https://rlatnrska0316-crypto.github.io/ai-agent-masterclass/maum-hanjul/";
+function shareApp(){
+  var status = document.getElementById("appShareStatus");
+  function setStatus(msg){ if (status) status.textContent = msg; }
+  function copyAddress(){
+    function done(){ setStatus("주소를 복사했어요. 카카오톡에 붙여 넣어 보내 주세요."); }
+    function fallbackCopy(){
+      var ta = document.createElement("textarea");
+      ta.value = APP_SHARE_URL;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      if (ok) done();
+      else setStatus("주소를 복사하지 못했어요. 이 주소를 길게 눌러 복사해 주세요: " + APP_SHARE_URL);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(APP_SHARE_URL).then(done, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  }
+  if (navigator.share){
+    navigator.share({
+      title: "감정으로 쓴 디카시",
+      text: "사진 한 장으로 오늘의 마음을 만나고, 한 줄의 글로 나를 남기는 앱이에요. 가입 없이 바로 쓸 수 있어요.",
+      url: APP_SHARE_URL
+    }).catch(function(err){
+      /* 닫기(취소)는 그대로 두고, 그 밖의 경우에만 주소 복사로 안내해요 */
+      if (err && err.name === "AbortError") return;
+      copyAddress();
+    });
+  } else {
+    copyAddress();
+  }
 }
 function applyFontSize(){
   document.documentElement.classList.toggle("big", !!settings.big);
