@@ -110,6 +110,27 @@
   .app-share .btn{min-height:68px; font-size:1.18rem;}
   .app-share-status{margin:14px 0 0 !important; font-weight:700; color:var(--ink) !important;}
   .app-share-status:empty{display:none;}
+  .install-guide{
+    margin-top:16px; padding:24px 22px; border-radius:26px;
+    background:var(--primary-soft); border:2.5px solid var(--primary); box-shadow:var(--shadow);
+  }
+  .install-guide h2{font-size:1.32rem; margin-bottom:8px;}
+  .install-guide p{margin:0; font-size:1.05rem; line-height:1.7;}
+  .install-guide .btn{min-height:72px; margin-top:18px; font-size:1.22rem; border-radius:18px;}
+  .install-steps{
+    margin-top:18px; padding:20px; border-radius:18px;
+    background:var(--surface); border:1.5px solid var(--line);
+  }
+  .install-steps h3{font-size:1.12rem; margin-bottom:12px;}
+  .install-steps ol{margin:0; padding-left:1.45em; font-size:1.06rem; line-height:1.75;}
+  .install-steps li{margin:10px 0;}
+  .install-steps li::marker{font-weight:900; color:var(--primary);}
+  .install-steps .iphone-note{
+    margin-top:16px; padding-top:16px; border-top:1.5px solid var(--line);
+    font-size:1.02rem; line-height:1.7;
+  }
+  .install-status{margin-top:14px !important; font-weight:700;}
+  .install-status:empty{display:none;}
   .today-done{margin-top:18px; display:flex; gap:14px; align-items:center;}
   .today-done img{width:72px; height:72px; object-fit:cover; border-radius:14px; flex:none;}
   .today-done .thumb-fallback{width:72px; height:72px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2rem; flex:none;}
@@ -377,6 +398,24 @@ var view = "home";
 var detailId = null;
 var draft = freshDraft();
 
+/* 홈 화면 추가: 브라우저가 설치 창을 줄 수 있으면 잡아 두었다가
+   "홈 화면에 추가하기" 버튼을 눌렀을 때 바로 띄워요. */
+var deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstallPrompt = null;
+  var box = document.getElementById("installGuide");
+  if (box) box.classList.add("hidden");
+  toast("홈 화면에 추가했어요. 이제 감정 디카시 아이콘만 누르면 열려요.");
+});
+function isStandaloneApp(){
+  return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+      || window.navigator.standalone === true;
+}
+
 function freshDraft(){
   return { photo:null, emotion:null, memo:"", line:"", seed:"", care:["","","",""], savedId:null,
            candidates:[], candidatesFor:null, lineCandidateIndex:null, lineAuto:false };
@@ -465,6 +504,60 @@ function bindBack(backView, syncFn){
 }
 
 /* ================= home ================= */
+function installGuideHTML(){
+  /* 이미 홈 화면 아이콘으로 실행 중이면 안내는 필요 없어요 */
+  if (isStandaloneApp()) return "";
+  return '<section class="install-guide" id="installGuide">'
+    + '<h2>🏠 홈 화면에 추가하면 편해요</h2>'
+    + '<p>한 번만 추가해 두면, 다음부터는 <b>감정 디카시</b> 아이콘만 눌러 바로 열 수 있어요.</p>'
+    + '<button type="button" class="btn" id="installBtn" aria-expanded="false" aria-controls="installSteps">홈 화면에 추가하기</button>'
+    + '<div class="install-steps hidden" id="installSteps">'
+    + '<h3>이렇게 눌러 주세요</h3>'
+    + '<ol>'
+    + '<li>화면 아래 오른쪽 <b>점 세 개 메뉴</b>를 눌러 주세요.</li>'
+    + '<li><b>"설치 및 바로가기 만들기"</b>를 눌러 주세요.</li>'
+    + '<li><b>"바로가기 만들기"</b>를 누르고 <b>"추가"</b>를 눌러 주세요.</li>'
+    + '</ol>'
+    + '<p class="iphone-note">🍎 아이폰은 아래 <b>공유 버튼</b>을 누르고 <b>\'홈 화면에 추가\'</b>를 골라 주세요.</p>'
+    + '</div>'
+    + '<p class="install-status" id="installStatus" role="status" aria-live="polite"></p>'
+    + '</section>';
+}
+function bindInstallGuide(){
+  var btn = document.getElementById("installBtn");
+  if (!btn) return;
+  var steps = document.getElementById("installSteps");
+  var status = document.getElementById("installStatus");
+  function showSteps(){
+    if (steps) steps.classList.remove("hidden");
+    btn.setAttribute("aria-expanded", "true");
+  }
+  btn.addEventListener("click", function(){
+    if (!deferredInstallPrompt){
+      showSteps();
+      if (status) status.textContent = "위 순서대로 눌러 주시면 홈 화면에 아이콘이 생겨요.";
+      return;
+    }
+    var promptEvent = deferredInstallPrompt;
+    deferredInstallPrompt = null;
+    try {
+      promptEvent.prompt();
+    } catch(e){
+      showSteps();
+      return;
+    }
+    if (promptEvent.userChoice && promptEvent.userChoice.then){
+      promptEvent.userChoice.then(function(choice){
+        if (choice && choice.outcome === "accepted"){
+          if (status) status.textContent = "홈 화면에 추가했어요. 이제 감정 디카시 아이콘만 누르면 열려요.";
+        } else {
+          showSteps();
+          if (status) status.textContent = "괜찮아요. 위 순서대로 직접 추가하실 수도 있어요.";
+        }
+      }, function(){ showSteps(); });
+    }
+  });
+}
 function renderHome(app){
   var now = new Date();
   var inProgress = draft.photo || draft.emotion || draft.memo;
@@ -473,6 +566,8 @@ function renderHome(app){
 
   html += '<div class="top-row"><div class="date-text">'+fmtDate(now.toISOString())+'</div>'
         + '<button type="button" class="font-toggle" id="fontToggle" aria-pressed="'+settings.big+'"><span class="aa">가</span> 글씨 크게</button></div>';
+
+  html += installGuideHTML();
 
   html += '<section class="hero">'
         + '<svg class="leaf" width="150" height="150" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22v-9M12 13C12 8.5 8.5 5.5 3.5 5.5c0 5 3 7.5 8.5 7.5ZM12 10.5C12 6 15.5 3 20.5 3c0 5-3 7.5-8.5 7.5Z"/></svg>'
@@ -514,6 +609,7 @@ function renderHome(app){
     this.setAttribute("aria-pressed", settings.big);
     toast(settings.big ? "글씨를 크게 했어요." : "글씨를 원래 크기로 했어요.");
   });
+  bindInstallGuide();
   document.getElementById("startBtn").addEventListener("click", function(){ go("photo"); });
   var g = document.getElementById("guideOk");
   if (g) g.addEventListener("click", function(){
