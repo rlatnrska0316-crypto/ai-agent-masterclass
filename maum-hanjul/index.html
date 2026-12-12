@@ -46,6 +46,13 @@
   .btn[disabled]{opacity:.55; cursor:default;}
   .btn.secondary{background:var(--surface); color:var(--ink); border:2px solid var(--line);}
   .btn.accent{background:var(--accent); color:#fff;}
+  .btn.kakao{background:#fee500; color:#191919; min-height:80px; font-size:1.3rem; border-radius:18px; box-shadow:var(--shadow);}
+  .share-status{margin-top:12px !important; text-align:center; font-weight:700; color:var(--ink) !important;}
+  .share-status:empty{display:none;}
+  .memo-echo{margin:0 0 18px; padding:16px 18px; border-radius:16px; background:var(--surface2); border:1px solid var(--line);}
+  .memo-echo b{display:block; font-size:.88rem; color:var(--sub); margin-bottom:4px;}
+  .memo-echo p{margin:0; white-space:pre-wrap;}
+  .memo-echo .link-btn{padding-left:0;}
   @media (prefers-color-scheme: dark){ .btn.accent{color:#241209;} }
   .btn.small{min-height:52px; font-size:1rem; padding:10px 16px;}
   .btn-row{display:grid; gap:12px; margin-top:16px;}
@@ -158,7 +165,7 @@
   .record-card .rc-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--sub); font-size:.95rem; margin-bottom:12px;}
   .record-card .rc-line{font-family:"Noto Serif KR",Georgia,serif; font-size:1.34rem; font-weight:700; line-height:1.55; margin:0 0 14px;}
   .record-card .rc-memo{margin:0 0 10px; white-space:pre-wrap;}
-  .record-card .rc-seed{margin:14px 0 0; padding:14px 16px; border-radius:14px; background:var(--accent-soft); font-size:1rem;}
+  .record-card .rc-seed{margin:14px 0 0; padding:14px 16px; border-radius:14px; background:var(--accent-soft); font-size:1rem; white-space:pre-wrap;}
   .record-card .rc-seed b{display:block; font-size:.85rem; color:var(--accent); margin-bottom:3px;}
   .record-card .rc-care{margin:14px 0 0; padding:0; list-style:none;}
   .record-card .rc-care li{margin:6px 0; padding-left:1.1em; position:relative;}
@@ -166,7 +173,10 @@
   .record-card .rc-care b{color:var(--primary);}
   .send-box{margin-top:20px;}
   .text-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px;}
-  .text-choice button{min-height:56px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1rem;}
+  .text-choice.three{grid-template-columns:repeat(3,1fr); margin:8px 0 6px;}
+  .text-choice button{min-height:64px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1.05rem; line-height:1.35;}
+  .text-choice button small{display:block; font-size:.82rem; font-weight:600; opacity:.75; margin-top:2px;}
+  .choice-label{margin:18px 0 0 !important; font-weight:800; color:var(--ink) !important;}
   .text-choice button.selected{border-color:var(--primary); background:var(--primary-soft); color:var(--primary);}
   @media (prefers-color-scheme: dark){ .text-choice button.selected{color:#bfe3cc;} }
   .preview-wrap{margin-top:14px;}
@@ -349,7 +359,8 @@ var detailId = null;
 var draft = freshDraft();
 
 function freshDraft(){
-  return { photo:null, emotion:null, memo:"", line:"", seed:"", care:["","","",""], savedId:null, candidates:[] };
+  return { photo:null, emotion:null, memo:"", line:"", seed:"", care:["","","",""], savedId:null,
+           candidates:[], candidatesFor:null, lineCandidateIndex:null, lineAuto:false };
 }
 function loadJSON(key, fallback){
   try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
@@ -429,9 +440,9 @@ function stepsHTML(now){
 function flowHead(backView, now){
   return '<div class="flow-head"><button type="button" class="back-btn" id="backBtn">‹ 뒤로</button></div>' + stepsHTML(now);
 }
-function bindBack(backView){
+function bindBack(backView, syncFn){
   var b = document.getElementById("backBtn");
-  if (b) b.addEventListener("click", function(){ go(backView); });
+  if (b) b.addEventListener("click", function(){ if (syncFn) syncFn(); go(backView); });
 }
 
 /* ================= home ================= */
@@ -456,7 +467,7 @@ function renderHome(app){
     html += '<section class="card guide"><h2>이렇게 사용해요</h2><ol>'
           + '<li>오늘 마음에 남은 사진 한 장을 고르세요. 사진이 없어도 괜찮아요.</li>'
           + '<li>지금 마음과 가까운 감정을 고르고, 한두 문장 적어 보세요.</li>'
-          + '<li>한 줄 문장을 완성하고, 사진에 글을 새겨 사진으로 저장해 보세요.</li></ol>'
+          + '<li>한 줄 문장을 완성하고, 카카오톡으로 보내기 버튼을 눌러 나에게 보내 보세요.</li></ol>'
           + '<button type="button" class="btn secondary small" id="guideOk">알겠어요</button></section>';
   }
 
@@ -577,8 +588,17 @@ function renderEmotion(app){
   var btns = app.querySelectorAll("[data-emotion]");
   for (var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){
-      draft.emotion = this.getAttribute("data-emotion");
-      draft.candidates = [];
+      var picked = this.getAttribute("data-emotion");
+      if (draft.emotion !== picked){
+        /* a new emotion means the suggested sentences start over */
+        draft.emotion = picked;
+        draft.candidates = [];
+        draft.candidatesFor = null;
+        draft.line = "";
+        draft.seed = "";
+        draft.lineCandidateIndex = null;
+        draft.lineAuto = false;
+      }
       go("memo");
     });
   }
@@ -597,12 +617,18 @@ function renderMemo(app){
     + '<button type="button" class="btn secondary" id="memoNext">도움 없이 다음으로</button>'
     + '</div>';
   app.innerHTML = html;
-  bindBack("emotion");
   function sync(){ draft.memo = document.getElementById("memoInput").value.trim(); }
+  bindBack("emotion", sync);
+  document.getElementById("memoInput").addEventListener("input", sync);
   document.getElementById("memoHelp").addEventListener("click", function(){ sync(); go("helper"); });
   document.getElementById("memoNext").addEventListener("click", function(){
     sync();
-    if (!draft.line) draft.line = draft.memo ? firstSentence(draft.memo) : em.lines[0];
+    refreshCandidates();
+    if (!draft.line || draft.lineAuto){
+      draft.line = draft.memo ? firstSentence(draft.memo) : em.lines[0];
+      draft.lineAuto = true;
+      draft.lineCandidateIndex = null;
+    }
     if (!draft.seed) draft.seed = em.seed;
     go("complete");
   });
@@ -613,6 +639,32 @@ function firstSentence(text){
 }
 
 /* ================= helper ================= */
+function memoSignature(){
+  return (draft.emotion || "") + "\n" + draft.memo;
+}
+/* Rebuild the suggested sentences from the memo as it reads right now.
+   If the memo was edited (a typo fixed, say), the old suggestions are
+   thrown away, and a line that came from them is replaced with the new
+   suggestion. A line the user typed by hand is left alone. */
+function refreshCandidates(){
+  var sig = memoSignature();
+  if (draft.candidates.length && draft.candidatesFor === sig) return;
+  var old = draft.candidates;
+  var next = makeCandidates();
+  var lineWasCandidate = draft.lineCandidateIndex !== null
+    || (draft.line && old.indexOf(draft.line) >= 0);
+  draft.candidates = next;
+  draft.candidatesFor = sig;
+  if (!draft.line || lineWasCandidate){
+    var idx = draft.lineCandidateIndex !== null
+      ? Math.min(draft.lineCandidateIndex, next.length - 1) : 0;
+    draft.line = next[idx];
+    draft.lineCandidateIndex = idx;
+    draft.lineAuto = false;
+  } else if (draft.lineAuto){
+    draft.line = draft.memo ? firstSentence(draft.memo) : emotionOf(draft.emotion).lines[0];
+  }
+}
 function makeCandidates(){
   var em = emotionOf(draft.emotion);
   var memo = draft.memo.replace(/\s+/g," ").trim();
@@ -629,13 +681,16 @@ function makeCandidates(){
 }
 function renderHelper(app){
   var em = emotionOf(draft.emotion);
-  if (!draft.candidates.length) draft.candidates = makeCandidates();
+  refreshCandidates();
   if (!draft.line) draft.line = draft.candidates[0];
   if (!draft.seed) draft.seed = em.seed;
 
   var html = flowHead("memo", 4)
     + '<h2 class="flow-title">문장 도우미</h2>'
     + '<p class="flow-sub">고르신 감정과 적어 주신 마음을 바탕으로 한 줄 문장을 제안해 드려요. 마음에 드는 것을 고르거나, 직접 고쳐 쓰셔도 돼요.</p>'
+    + '<div class="memo-echo"><b>내가 적은 마음</b>'
+    + '<p>' + (draft.memo ? esc(draft.memo) : '아직 적어 주신 마음이 없어요.') + '</p>'
+    + '<button type="button" class="link-btn" id="memoFix">✏️ 마음 글 고치러 가기 (오타 고치기)</button></div>'
     + '<h3 style="font-size:1.08rem;">오늘의 한 줄, 골라 보세요</h3>';
   draft.candidates.forEach(function(c, i){
     html += '<button type="button" class="candidate'+(draft.line===c?" selected":"")+'" data-candidate="'+i+'">'
@@ -660,29 +715,53 @@ function renderHelper(app){
 
   html += '<div class="btn-row"><button type="button" class="btn accent" id="helperNext">완성된 기록 보기</button></div>';
   app.innerHTML = html;
-  bindBack("memo");
 
-  var cands = app.querySelectorAll("[data-candidate]");
-  for (var i=0;i<cands.length;i++){
-    cands[i].addEventListener("click", function(){
-      draft.line = draft.candidates[Number(this.getAttribute("data-candidate"))];
-      syncHelper();
-      render();
-    });
-  }
-  function syncHelper(){
-    /* Keep seed/care edits when a candidate is picked; the picked candidate
-       itself becomes the line, so the line textarea must not overwrite it. */
+  function syncSeedCare(){
     var si = document.getElementById("seedInput");
     if (si) draft.seed = si.value.trim();
     var cares = app.querySelectorAll(".care-input");
     cares.forEach(function(t){ draft.care[Number(t.getAttribute("data-care"))] = t.value.trim(); });
   }
+  function syncAll(){
+    var li = document.getElementById("lineInput");
+    if (li){
+      draft.line = li.value.trim();
+      if (draft.candidates.indexOf(draft.line) < 0){
+        draft.lineCandidateIndex = null;
+        draft.lineAuto = false;
+      }
+    }
+    syncSeedCare();
+  }
+  bindBack("memo", syncAll);
+  document.getElementById("memoFix").addEventListener("click", function(){ syncAll(); go("memo"); });
+
+  var cands = app.querySelectorAll("[data-candidate]");
+  for (var i=0;i<cands.length;i++){
+    cands[i].addEventListener("click", function(){
+      /* Keep seed/care edits when a candidate is picked; the picked
+         candidate itself becomes the line. */
+      syncSeedCare();
+      var idx = Number(this.getAttribute("data-candidate"));
+      draft.line = draft.candidates[idx];
+      draft.lineCandidateIndex = idx;
+      draft.lineAuto = false;
+      render();
+    });
+  }
+  document.getElementById("lineInput").addEventListener("input", function(){
+    draft.line = this.value;
+    if (draft.candidates.indexOf(this.value.trim()) < 0){
+      draft.lineCandidateIndex = null;
+      draft.lineAuto = false;
+    }
+  });
+  document.getElementById("seedInput").addEventListener("input", function(){ draft.seed = this.value; });
+  app.querySelectorAll(".care-input").forEach(function(t){
+    t.addEventListener("input", function(){ draft.care[Number(t.getAttribute("data-care"))] = t.value; });
+  });
   document.getElementById("helperNext").addEventListener("click", function(){
-    draft.line = document.getElementById("lineInput").value.trim();
-    draft.seed = document.getElementById("seedInput").value.trim();
-    var cares = app.querySelectorAll(".care-input");
-    cares.forEach(function(t){ draft.care[Number(t.getAttribute("data-care"))] = t.value.trim(); });
+    syncAll();
     if (!draft.line){ toast("한 줄 문장을 적어 주세요."); return; }
     go("complete");
   });
@@ -695,9 +774,9 @@ function recordCardHTML(r){
   if (r.photo) html += '<img class="rc-photo" src="'+r.photo+'" alt="기록 사진">';
   html += '<div class="rc-body">'
         + '<div class="rc-meta"><span>'+fmtDate(r.date)+'</span><span class="chip">'+em.emoji+" "+esc(r.emotion)+'</span></div>';
-  if (r.line) html += '<p class="rc-line">'+esc(r.line)+'</p>';
+  html += '<p class="rc-line" id="rcLineText"'+(r.line ? '' : ' style="display:none;"')+'>'+esc(r.line)+'</p>';
   if (r.memo) html += '<p class="rc-memo">'+esc(r.memo)+'</p>';
-  if (r.seed) html += '<div class="rc-seed"><b>🌱 디카시 씨앗</b>'+esc(r.seed).replace(/\n/g,"<br>")+'</div>';
+  html += '<div class="rc-seed" id="rcSeedBox"'+(r.seed ? '' : ' style="display:none;"')+'><b>🌱 디카시 씨앗</b><span id="rcSeedText">'+esc(r.seed)+'</span></div>';
   var care = (r.care||[]).map(function(c,i){ return c ? {t:CARE_STEPS[i].title, v:c} : null; }).filter(Boolean);
   if (care.length){
     html += '<ul class="rc-care">' + care.map(function(c){
@@ -727,15 +806,50 @@ function recordText(r){
 }
 var previewTextMode = null; /* "seed" | "line" */
 var shareCanvasCache = null;
+var shareFileCache = { sig:null, file:null };
+var textSizeMode = settings.textSize || "large";   /* normal | large | xlarge */
+var textFontMode = settings.textFont || "gothic";  /* gothic | myeongjo | hand */
+var TEXT_SIZES = [
+  { id:"normal", label:"보통" },
+  { id:"large",  label:"크게" },
+  { id:"xlarge", label:"아주 크게" }
+];
+var TEXT_FONTS = [
+  { id:"gothic",   label:"고딕",   sub:"또렷한 글씨",
+    css:"'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif", weight:"bold" },
+  { id:"myeongjo", label:"명조",   sub:"책 같은 글씨",
+    css:"'Noto Serif KR','AppleMyungjo','Batang','Nanum Myeongjo',Georgia,serif", weight:"bold" },
+  { id:"hand",     label:"손글씨", sub:"손글씨 느낌",
+    css:"'Nanum Pen Script','Nanum Brush Script','Segoe Print','Bradley Hand','Comic Sans MS',cursive", weight:"bold" }
+];
+function fontSpecOf(id){
+  for (var i=0;i<TEXT_FONTS.length;i++) if (TEXT_FONTS[i].id===id) return TEXT_FONTS[i];
+  return TEXT_FONTS[0];
+}
 function defaultTextMode(r){ return r.seed ? "seed" : "line"; }
+function shareSig(r, mode){
+  return [mode, textSizeMode, textFontMode, r.line||"", r.seed||"", r.emotion||"", r.date||"",
+          r.photo ? r.photo.length + ":" + r.photo.slice(0,64) : ""].join("|");
+}
+function choiceGroupHTML(attr, items, current, ariaLabel, withSub){
+  var html = '<div class="text-choice three" role="group" aria-label="'+ariaLabel+'">';
+  items.forEach(function(it){
+    var on = current === it.id;
+    var style = it.css ? ' style="font-family:'+it.css.replace(/"/g,"&quot;")+';"' : "";
+    html += '<button type="button" data-'+attr+'="'+it.id+'" class="'+(on?"selected":"")+'" aria-pressed="'+on+'"'+style+'>'
+          + it.label + (withSub && it.sub ? '<small>'+it.sub+'</small>' : '') + '</button>';
+  });
+  return html + '</div>';
+}
 function sendBoxHTML(r){
   var mode = previewTextMode || defaultTextMode(r);
   var hasBoth = !!(r.seed && r.line && r.seed !== r.line);
-  var html = '<section class="card send-box"><h2>사진에 글 새겨 저장하기</h2>'
-       + '<p>' + (r.photo
-           ? '올리신 사진 위에 글이 새겨진 완성 모습이에요. 미리보기로 확인하신 뒤 저장해 주세요.'
-           : '사진이 없어서 예쁜 배경 카드에 글을 넣어 드려요. 미리보기로 확인하신 뒤 저장해 주세요.')
-       + '</p>';
+  var html = '<section class="card send-box"><h2>디카시 보내기</h2>'
+       + '<p>카카오톡으로 보내기를 누르고, 카카오톡에서 나에게 보내기를 골라 주세요.</p>'
+       + '<label class="field-label" for="editLineInput">한 줄 문장 (눌러서 고칠 수 있어요)</label>'
+       + '<textarea id="editLineInput" class="short">'+esc(r.line)+'</textarea>'
+       + '<label class="field-label" for="editSeedInput">디카시 문장 (눌러서 고칠 수 있어요)</label>'
+       + '<textarea id="editSeedInput" class="short">'+esc(r.seed)+'</textarea>';
   if (hasBoth){
     html += '<div class="text-choice" role="group" aria-label="사진에 새길 글 고르기">'
           + '<button type="button" data-text-mode="seed" class="'+(mode==="seed"?"selected":"")+'" aria-pressed="'+(mode==="seed")+'">🌱 디카시 새기기</button>'
@@ -746,49 +860,101 @@ function sendBoxHTML(r){
        + '<img id="photoCardPreview" alt="글이 새겨진 완성 미리보기">'
        + '<p class="preview-note" id="previewNote">미리보기를 만들고 있어요…</p>'
        + '</div>'
+       + '<p class="choice-label">글씨 크기</p>'
+       + choiceGroupHTML("text-size", TEXT_SIZES, textSizeMode, "사진 글씨 크기 고르기", false)
+       + '<p class="choice-label">글씨체</p>'
+       + choiceGroupHTML("text-font", TEXT_FONTS, textFontMode, "사진 글씨체 고르기", true)
        + '<div class="btn-row">'
-       + '<button type="button" class="btn accent" id="imageBtn">📷 사진에 글 새겨 저장하기</button>'
-       + '<button type="button" class="btn" id="copyBtn">📋 기록 글 복사하기</button>'
-       + '<button type="button" class="btn secondary" id="shareBtn">💬 공유하기 (카카오톡 등)</button>'
-       + '</div></section>';
+       + '<button type="button" class="btn kakao" id="kakaoBtn">💬 카카오톡으로 보내기</button>'
+       + '</div>'
+       + '<div class="btn-row two">'
+       + '<button type="button" class="btn secondary small" id="imageBtn">📷 사진에 글 새겨 저장하기</button>'
+       + '<button type="button" class="btn secondary small" id="copyBtn">📋 기록 글 복사하기</button>'
+       + '</div>'
+       + '<p class="share-status" id="shareStatus" aria-live="polite"></p>'
+       + '</section>';
   return html;
 }
-function bindSendBox(getRecord){
-  var copyBtn = document.getElementById("copyBtn");
-  if (!copyBtn) return;
+function bindChoiceGroup(attr, apply){
+  var btns = document.querySelectorAll("[data-"+attr+"]");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      for (var j=0;j<btns.length;j++){
+        var on = btns[j] === this;
+        btns[j].classList.toggle("selected", on);
+        btns[j].setAttribute("aria-pressed", on);
+      }
+      apply(this.getAttribute("data-"+attr));
+    });
+  }
+}
+function bindSendBox(getRecord, onEdit){
+  var kakaoBtn = document.getElementById("kakaoBtn");
+  if (!kakaoBtn) return;
   var r0 = getRecord();
   if (!previewTextMode) previewTextMode = defaultTextMode(r0);
+  var refreshTimer = null;
+
   function refreshPreview(){
-    buildShareCanvas(getRecord(), previewTextMode, function(canvas){
+    var r = getRecord();
+    var mode = previewTextMode || defaultTextMode(r);
+    var sig = shareSig(r, mode);
+    buildShareCanvas(r, mode, function(canvas){
       shareCanvasCache = canvas;
       var img = document.getElementById("photoCardPreview");
       var note = document.getElementById("previewNote");
-      if (!img) return;
-      img.src = canvas.toDataURL("image/jpeg", 0.92);
-      if (note) note.textContent = "이 모습 그대로 저장돼요. 미리보기 사진을 길게 눌러 저장하셔도 돼요.";
-    });
-  }
-  var modeBtns = document.querySelectorAll("[data-text-mode]");
-  for (var i=0;i<modeBtns.length;i++){
-    modeBtns[i].addEventListener("click", function(){
-      previewTextMode = this.getAttribute("data-text-mode");
-      for (var j=0;j<modeBtns.length;j++){
-        var on = modeBtns[j] === this;
-        modeBtns[j].classList.toggle("selected", on);
-        modeBtns[j].setAttribute("aria-pressed", on);
+      if (img){
+        img.src = canvas.toDataURL("image/jpeg", 0.92);
+        if (note) note.textContent = "이 모습 그대로 보내져요. 미리보기 사진을 길게 눌러 저장하셔도 돼요.";
       }
-      refreshPreview();
+      /* Prepare the share file ahead of the tap, so the share sheet can
+         open immediately when the big button is pressed. */
+      canvas.toBlob(function(blob){
+        if (!blob) return;
+        var file = blobToFile(blob, r);
+        if (file) shareFileCache = { sig:sig, file:file };
+      }, "image/jpeg", 0.92);
     });
   }
+  function scheduleRefresh(){
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshPreview, 450);
+  }
+
+  /* Fixing a typo here updates the record card above, the preview image,
+     and the image that gets saved or sent. */
+  function bindEdit(inputId, field){
+    var input = document.getElementById(inputId);
+    if (!input) return;
+    input.addEventListener("input", function(){
+      if (onEdit) onEdit(field, this.value);
+      updateRecordCardText(field, this.value);
+      scheduleRefresh();
+    });
+    input.addEventListener("change", function(){
+      var trimmed = this.value.trim();
+      if (trimmed !== this.value){
+        this.value = trimmed;
+        if (onEdit) onEdit(field, trimmed);
+        updateRecordCardText(field, trimmed);
+        scheduleRefresh();
+      }
+    });
+  }
+  bindEdit("editLineInput", "line");
+  bindEdit("editSeedInput", "seed");
+
+  bindChoiceGroup("text-mode", function(v){ previewTextMode = v; refreshPreview(); });
+  bindChoiceGroup("text-size", function(v){
+    textSizeMode = v; settings.textSize = v; saveJSON(SETTING_KEY, settings); refreshPreview();
+  });
+  bindChoiceGroup("text-font", function(v){
+    textFontMode = v; settings.textFont = v; saveJSON(SETTING_KEY, settings); refreshPreview();
+  });
   refreshPreview();
-  copyBtn.addEventListener("click", function(){ copyText(recordText(getRecord())); });
-  document.getElementById("shareBtn").addEventListener("click", function(){
-    var text = recordText(getRecord());
-    if (navigator.share){
-      navigator.share({ title:"오늘, 내 마음 한 줄", text:text }).catch(function(){});
-    } else {
-      copyText(text, "이 기기에서는 공유가 안 돼서, 글을 복사해 드렸어요. 붙여 넣어 보내 주세요.");
-    }
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copyText(recordText(getRecord()));
   });
   document.getElementById("imageBtn").addEventListener("click", function(){
     var r = getRecord();
@@ -797,19 +963,83 @@ function bindSendBox(getRecord){
       downloadCanvas(canvas, r);
     });
   });
+  kakaoBtn.addEventListener("click", function(){
+    var r = getRecord();
+    var mode = previewTextMode || defaultTextMode(r);
+    var sig = shareSig(r, mode);
+    if (shareFileCache.file && shareFileCache.sig === sig){
+      sendShareFile(shareFileCache.file, shareCanvasCache, r);
+      return;
+    }
+    buildShareCanvas(r, mode, function(canvas){
+      shareCanvasCache = canvas;
+      canvas.toBlob(function(blob){
+        var file = blob ? blobToFile(blob, r) : null;
+        if (file){
+          shareFileCache = { sig:sig, file:file };
+          sendShareFile(file, canvas, r);
+        } else {
+          fallbackSend(canvas, null, r);
+        }
+      }, "image/jpeg", 0.92);
+    });
+  });
 }
-function downloadCanvas(canvas, r){
+function updateRecordCardText(field, value){
+  if (field === "line"){
+    var el = document.getElementById("rcLineText");
+    if (el){ el.textContent = value; el.style.display = value.trim() ? "" : "none"; }
+  } else if (field === "seed"){
+    var box = document.getElementById("rcSeedBox");
+    var txt = document.getElementById("rcSeedText");
+    if (txt) txt.textContent = value;
+    if (box) box.style.display = value.trim() ? "" : "none";
+  }
+}
+function blobToFile(blob, r){
+  var name = "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".jpg";
+  try { return new File([blob], name, { type:"image/jpeg" }); }
+  catch(e){ return null; }
+}
+function sendShareFile(file, canvas, r){
+  var canShareFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files:[file] }));
+  var shareUnknown = !!(navigator.share && !navigator.canShare);
+  if (canShareFiles || shareUnknown){
+    navigator.share({ files:[file], title:"오늘, 내 마음 한 줄" }).catch(function(err){
+      /* The user closing the share sheet is not a failure. */
+      if (err && err.name === "AbortError") return;
+      fallbackSend(canvas, file, r);
+    });
+  } else {
+    fallbackSend(canvas, file, r);
+  }
+}
+function fallbackSend(canvas, blob, r){
+  var msg = "이미지를 저장했어요. 카카오톡에서 사진을 골라 보내 주세요.";
+  if (blob){
+    downloadBlob(blob, "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".jpg");
+  } else if (canvas){
+    downloadCanvas(canvas, r, true);
+  }
+  copyText(recordText(r), msg);
+  var status = document.getElementById("shareStatus");
+  if (status) status.textContent = msg + " 기록 글도 복사해 두었어요.";
+}
+function downloadBlob(blob, filename){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+}
+function downloadCanvas(canvas, r, quiet){
   canvas.toBlob(function(blob){
     if (!blob){ toast("이미지를 만들지 못했어요. 미리보기 사진을 길게 눌러 저장해 주세요."); return; }
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".png";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
-    toast("사진에 글을 새겨 저장했어요. 사진첩이나 다운로드 폴더에서 확인해 주세요.");
+    downloadBlob(blob, "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".png");
+    if (!quiet) toast("사진에 글을 새겨 저장했어요. 사진첩이나 다운로드 폴더에서 확인해 주세요.");
   }, "image/png");
 }
 function copyText(text, okMsg){
@@ -867,6 +1097,13 @@ function renderComplete(app){
   });
   bindSendBox(function(){
       return (draft.savedId && records.find(function(x){ return x.id===draft.savedId; })) || draftAsRecord();
+    }, function(field, value){
+      draft[field] = value;
+      if (field === "line"){ draft.lineCandidateIndex = null; draft.lineAuto = false; }
+      if (draft.savedId){
+        var rec = records.find(function(x){ return x.id===draft.savedId; });
+        if (rec){ rec[field] = value; saveJSON(STORE_KEY, records); }
+      }
     });
   if (saved){
     document.getElementById("goGarden").addEventListener("click", function(){ draft = freshDraft(); previewTextMode = null; go("garden"); });
@@ -886,7 +1123,10 @@ function renderDetail(app){
     + footerHTML();
   app.innerHTML = html;
   document.getElementById("backBtn").addEventListener("click", function(){ go("garden"); });
-  bindSendBox(function(){ return r; });
+  bindSendBox(function(){ return r; }, function(field, value){
+    r[field] = value;
+    saveJSON(STORE_KEY, records);
+  });
   document.getElementById("deleteBtn").addEventListener("click", function(){
     showConfirm("이 기록을 지울까요?", "지운 기록은 되돌릴 수 없어요.", "지우기", function(){
       records = records.filter(function(x){ return x.id!==r.id; });
@@ -938,7 +1178,7 @@ function renderGarden(app){
 function renderDikasi(app){
   var list = records.filter(function(r){ return r.seed || r.line; });
   var html = '<h2 class="page-title">📖 나의 디카시</h2>'
-    + '<p class="page-sub">사진과 함께 자라난 디카시 씨앗과 한 줄 문장을 모아 봤어요. 눌러서 사진에 글을 새겨 저장할 수 있어요.</p>';
+    + '<p class="page-sub">사진과 함께 자라난 디카시 씨앗과 한 줄 문장을 모아 봤어요. 눌러서 카카오톡으로 보낼 수 있어요.</p>';
   if (!list.length){
     html += '<div class="card empty"><span class="big-emoji">🌱</span>'
           + '<p><b>아직 디카시 씨앗이 없어요.</b></p>'
@@ -1024,16 +1264,28 @@ function wrapText(ctx, text, maxWidth){
   });
   return lines;
 }
+function canvasFont(size){
+  var spec = fontSpecOf(textFontMode);
+  return spec.weight + " " + size + "px " + spec.css;
+}
+function textSizePreset(){
+  var presets = {
+    normal:{ seed:66,  line:60, card:62, min:34 },
+    large: { seed:86,  line:78, card:80, min:40 },
+    xlarge:{ seed:106, line:96, card:98, min:46 }
+  };
+  return presets[textSizeMode] || presets.large;
+}
 function fitText(ctx, text, maxWidth, startSize, minSize, maxLines){
   var size = startSize, lines = [];
   while (size >= minSize){
-    ctx.font = "bold " + size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+    ctx.font = canvasFont(size);
     lines = wrapText(ctx, text, maxWidth).filter(function(l){ return l.trim() !== ""; });
     if (lines.length <= maxLines) break;
     size -= 4;
   }
   if (size < minSize) size = minSize;
-  ctx.font = "bold " + size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  ctx.font = canvasFont(size);
   lines = wrapText(ctx, text, maxWidth).filter(function(l){ return l.trim() !== ""; });
   return { size:size, lines:lines, lineHeight:Math.round(size*1.45) };
 }
@@ -1066,13 +1318,19 @@ function drawPhotoCard(r, mode, img){
   ctx.drawImage(img, (W-dw)/2, (H-dh)/2, dw, dh);
 
   var text = mainTextOf(r, mode);
-  var fitted = fitText(ctx, text, W-150, mode==="seed" ? 66 : 58, 34, 4);
+  var preset = textSizePreset();
+  var fitted = fitText(ctx, text, W-150, mode==="seed" ? preset.seed : preset.line,
+                       preset.min, textSizeMode==="xlarge" ? 5 : 4);
   var metaH = 44, creditH = 40;
-  var bandH = 52 + fitted.lines.length*fitted.lineHeight + 30 + metaH + creditH + 44;
-  /* never let the band swallow more than 58% of the photo */
-  if (bandH > H*0.58){
-    fitted = fitText(ctx, text, W-150, 44, 30, 5);
-    bandH = 44 + fitted.lines.length*fitted.lineHeight + 24 + metaH + creditH + 38;
+  function bandHeight(f){ return 52 + f.lines.length*f.lineHeight + 30 + metaH + creditH + 44; }
+  var bandH = bandHeight(fitted);
+  /* Big letters are welcome, but the band must stay inside the photo:
+     shrink step by step (wrapping onto more lines) until it fits. */
+  var guard = 0;
+  while (bandH > H*0.68 && fitted.size > 30 && guard < 8){
+    fitted = fitText(ctx, text, W-150, fitted.size - 8, 28, fitted.lines.length + 2);
+    bandH = bandHeight(fitted);
+    guard++;
   }
   var bandY = H - bandH;
 
@@ -1090,7 +1348,7 @@ function drawPhotoCard(r, mode, img){
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 2;
   ctx.fillStyle = "#ffffff";
-  ctx.font = "bold " + fitted.size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  ctx.font = canvasFont(fitted.size);
   var y = bandY + 52 + fitted.size;
   fitted.lines.forEach(function(line){
     ctx.fillText(line, W/2, y);
@@ -1136,9 +1394,15 @@ function drawBackgroundCard(r, mode){
   ctx.fillText(em.emoji, W/2, 430);
 
   var text = mainTextOf(r, mode);
-  var fitted = fitText(ctx, text, W-260, 62, 34, 5);
+  var preset = textSizePreset();
+  var fitted = fitText(ctx, text, W-260, preset.card, preset.min, 5);
+  var guard = 0;
+  while (fitted.lines.length * fitted.lineHeight > 440 && fitted.size > 30 && guard < 8){
+    fitted = fitText(ctx, text, W-260, fitted.size - 8, 28, fitted.lines.length + 2);
+    guard++;
+  }
   ctx.fillStyle = "#22312a";
-  ctx.font = "bold " + fitted.size + "px 'Noto Serif KR','Apple SD Gothic Neo','Malgun Gothic',Georgia,serif";
+  ctx.font = canvasFont(fitted.size);
   var y = 560;
   fitted.lines.forEach(function(line){ ctx.fillText(line, W/2, y); y += fitted.lineHeight; });
 
