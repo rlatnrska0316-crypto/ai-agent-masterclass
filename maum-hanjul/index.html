@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="감정으로 쓴 디카시 — 사진 한 장으로 오늘의 마음을 만나고, 한 줄의 글로 나를 남기는 앱" />
-<meta name="theme-color" content="#2e6b4f" />
+<meta name="theme-color" content="#f7f0e4" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1b1611" media="(prefers-color-scheme: dark)" />
 <meta name="apple-mobile-web-app-title" content="감정 디카시" />
 <meta name="application-name" content="감정 디카시" />
 <link rel="manifest" href="manifest.json" />
@@ -14,249 +15,349 @@
 <title>오늘, 내 마음 한 줄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#eef3ec; --surface:#ffffff; --surface2:#f4f8f1; --ink:#22312a; --sub:#5a6d61;
-    --line:#d8e2d5; --primary:#2e6b4f; --primary-ink:#ffffff; --primary-soft:#e2efe4;
-    --accent:#d96f4e; --accent-soft:#fbe9e0; --gold:#b8862b; --danger:#b23a2e;
-    --shadow:0 10px 30px rgba(34,60,45,.10); --radius:20px;
+    --bg:#f7f0e4; --bg-hi:#fbf6ec; --bg-lo:#f1e6d4;
+    --surface:#fffdf7; --surface2:#f7efe1;
+    --ink:#2e2720; --ink-soft:#4a3f35; --sub:#6e6257;
+    --line:#e4d7c1; --line-strong:#cfbda1;
+    --primary:#5a4232; --primary-ink:#fff9ee; --primary-soft:#efe3d1;
+    --accent:#c2694b; --accent-deep:#a4533a; --accent-soft:#f8e5d9;
+    --gold:#b98a3e; --gold-soft:#f6ebd2;
+    --sage:#7b9070; --sage-soft:#e7eedf;
+    --pink:#d68f96; --pink-soft:#f9e5e4;
+    --danger:#b0453a;
+    --shadow:0 12px 30px rgba(92,64,36,.13); --shadow-sm:0 6px 16px rgba(92,64,36,.10);
+    --radius:22px;
+    --header-bg:rgba(251,246,236,.93);
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.32 0 0 0 0 0.2 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.2'/%3E%3C/svg%3E");
+    --font-serif:"Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Apple SD Gothic Neo","Malgun Gothic",serif;
+    --font-sans:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;
+    --font-hand:"Gaegu","Nanum Pen Script","Apple SD Gothic Neo",cursive;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#141b16; --surface:#1e2821; --surface2:#243128; --ink:#eef4ee; --sub:#a9bcab;
-      --line:#33453a; --primary:#5aa87f; --primary-ink:#0f1a13; --primary-soft:#27392d;
-      --accent:#eda07f; --accent-soft:#3a2b22; --gold:#e0b45c; --danger:#f0937f;
-      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --bg:#1b1611; --bg-hi:#221b15; --bg-lo:#15110d;
+      --surface:#262019; --surface2:#2f271e;
+      --ink:#f1e8da; --ink-soft:#e3d8c7; --sub:#b9aa96;
+      --line:#41362a; --line-strong:#5a4b3a;
+      --primary:#e3cdaa; --primary-ink:#241b13; --primary-soft:#3a2f23;
+      --accent:#dd8f6e; --accent-deep:#eaab8f; --accent-soft:#3d2a20;
+      --gold:#e0b765; --gold-soft:#3a2f1f;
+      --sage:#9eb792; --sage-soft:#2a3524;
+      --pink:#e3a3a8; --pink-soft:#3b2729;
+      --danger:#ef9585;
+      --shadow:0 12px 30px rgba(0,0,0,.42); --shadow-sm:0 6px 16px rgba(0,0,0,.32);
+      --header-bg:rgba(27,22,17,.93);
+      --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.92 0 0 0 0 0.82 0 0 0 0 0.66 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='0.12'/%3E%3C/svg%3E");
     }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html{font-size:18px;}
+  html{font-size:18px; -webkit-text-size-adjust:100%; background:var(--bg-lo);}
   html.big{font-size:21.5px;}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    line-height:1.6; word-break:keep-all;
+    margin:0; color:var(--ink);
+    font-family:var(--font-serif); font-weight:400;
+    line-height:1.62; word-break:keep-all; min-height:100vh; min-height:100dvh;
+    background-color:var(--bg);
+    background-image:var(--grain),
+      radial-gradient(1000px 520px at 10% -6%, rgba(214,143,150,.15), transparent 62%),
+      radial-gradient(900px 540px at 102% 2%, rgba(185,138,62,.15), transparent 62%),
+      linear-gradient(180deg, var(--bg-hi) 0%, var(--bg) 40%, var(--bg-lo) 100%);
     padding-bottom:calc(96px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
   }
-  .wrap{max-width:680px; margin:0 auto; padding:20px 18px 8px;}
-  h1,h2,h3{font-family:"Noto Serif KR","Apple SD Gothic Neo",Georgia,serif; line-height:1.35; margin:0;}
-  button{font:inherit; cursor:pointer; border:none; background:none; color:inherit;}
-  button:focus-visible, textarea:focus-visible, a:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
+  .wrap{max-width:680px; margin:0 auto; padding:16px 18px 8px;}
+  h1,h2,h3{font-family:var(--font-serif); line-height:1.38; margin:0; color:var(--ink);}
+  button,input,textarea,select{font-family:var(--font-sans);}
+  button{cursor:pointer; border:none; background:none; color:inherit;}
+  button:focus-visible, textarea:focus-visible, a:focus-visible, label.btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px;}
   .hidden{display:none !important;}
+
+  /* ---------- header ---------- */
+  .app-header{
+    position:sticky; top:0; z-index:50;
+    background:var(--header-bg);
+    -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 18px rgba(92,64,36,.07);
+  }
+  .header-inner{
+    max-width:680px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+    gap:8px; padding:7px 14px; min-height:58px;
+  }
+  .brand{display:flex; align-items:center; gap:9px; min-width:0;}
+  .brand-seal{
+    flex:none; width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(145deg, #cf7a58, #a9533a);
+    color:#fff7ec; font-family:var(--font-serif); font-weight:700; font-size:19px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 3px 8px rgba(150,70,40,.28), inset 0 0 0 2px rgba(255,242,226,.42);
+  }
+  html.big .brand-seal{width:30px; height:30px; font-size:16px;}
+  .brand-text{display:flex; flex-direction:column; line-height:1.15; min-width:0;}
+  .brand-top{font-family:var(--font-hand); font-size:.8rem; font-weight:700; color:var(--accent); letter-spacing:.02em;}
+  .brand-main{font-family:var(--font-serif); font-weight:700; font-size:.98rem; letter-spacing:-.01em; white-space:nowrap;}
+  html.big .brand-top{font-size:.64rem;}
+  html.big .brand-main{font-size:.8rem;}
+  .font-toggle{
+    flex:none; display:inline-flex; align-items:center; gap:2px; padding:4px; min-height:48px;
+    border-radius:999px; background:var(--surface2); border:2px solid var(--line-strong);
+    box-shadow:inset 0 1px 2px rgba(90,60,30,.08);
+  }
+  .ft-side{
+    display:inline-flex; align-items:center; justify-content:center; gap:3px;
+    padding:7px 12px; border-radius:999px; line-height:1; white-space:nowrap;
+    font-family:var(--font-sans); font-weight:800; font-size:.88rem; color:var(--sub);
+    transition:background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .ft-side .ft-a{font-family:var(--font-serif); font-size:1.08em; font-weight:900;}
+  html.big .ft-side{font-size:.78rem; padding:8px 10px;}
+  .font-toggle[aria-pressed="false"] .ft-small{background:var(--surface); color:var(--ink); box-shadow:0 2px 6px rgba(90,60,30,.16);}
+  .font-toggle[aria-pressed="true"] .ft-large{background:linear-gradient(145deg, #cf7a58, #ad583e); color:#fff8ee; box-shadow:0 3px 8px rgba(160,80,50,.34);}
+  .font-toggle[aria-pressed="true"]{border-color:#d09a80;}
 
   /* ---------- common ---------- */
   .btn{
     display:flex; align-items:center; justify-content:center; gap:10px; width:100%;
-    min-height:62px; padding:14px 20px; border-radius:16px; font-size:1.08rem; font-weight:700;
-    background:var(--primary); color:var(--primary-ink); transition:transform .12s ease, opacity .12s ease;
+    min-height:62px; padding:14px 20px; border-radius:16px; font-size:1.06rem; font-weight:700;
+    font-family:var(--font-sans); letter-spacing:-.01em; text-align:center;
+    background:linear-gradient(150deg, #6a4f3b, #4d3829); color:var(--primary-ink);
+    box-shadow:0 6px 16px rgba(70,45,25,.22);
+    transition:transform .12s ease, opacity .12s ease, box-shadow .12s ease;
   }
   .btn:active{transform:scale(.985);}
-  .btn[disabled]{opacity:.55; cursor:default;}
-  .btn.secondary{background:var(--surface); color:var(--ink); border:2px solid var(--line);}
-  .btn.accent{background:var(--accent); color:#fff;}
-  .btn.kakao{background:#fee500; color:#191919; min-height:80px; font-size:1.3rem; border-radius:18px; box-shadow:var(--shadow);}
-  .share-status{margin-top:12px !important; text-align:center; font-weight:700; color:var(--ink) !important;}
-  .share-status:empty{display:none;}
-  .memo-echo{margin:0 0 18px; padding:16px 18px; border-radius:16px; background:var(--surface2); border:1px solid var(--line);}
-  .memo-echo b{display:block; font-size:.88rem; color:var(--sub); margin-bottom:4px;}
-  .memo-echo p{margin:0; white-space:pre-wrap;}
-  .memo-echo .link-btn{padding-left:0;}
-  @media (prefers-color-scheme: dark){ .btn.accent{color:#241209;} }
-  .btn.small{min-height:52px; font-size:1rem; padding:10px 16px;}
+  .btn[disabled]{opacity:.55; cursor:default; box-shadow:none;}
+  .btn.secondary{background:var(--surface); color:var(--ink); border:2px solid var(--line-strong); box-shadow:0 3px 10px rgba(92,64,36,.08);}
+  .btn.accent{background:linear-gradient(150deg, #d07a58, #b25d41); color:#fffaf2; box-shadow:0 8px 20px rgba(170,90,60,.30);}
+  .btn.kakao{background:#fee500; color:#3c1e1e; min-height:82px; font-size:1.28rem; border-radius:18px; box-shadow:0 8px 20px rgba(190,150,0,.28);}
+  .btn.small{min-height:52px; font-size:.98rem; padding:10px 16px;}
   .btn-row{display:grid; gap:12px; margin-top:16px;}
   .btn-row.two{grid-template-columns:1fr 1fr;}
   @media (max-width:430px){ .btn-row.two{grid-template-columns:1fr;} }
-  .link-btn{display:inline-flex; align-items:center; min-height:44px; padding:6px 10px; color:var(--sub); font-size:.95rem; text-decoration:underline; text-underline-offset:3px;}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;}
-  .muted{color:var(--sub);}
-  .chip{display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:999px; background:var(--primary-soft); color:var(--primary); font-weight:700; font-size:.95rem;}
-  @media (prefers-color-scheme: dark){ .chip{color:#bfe3cc;} }
-  textarea{
-    width:100%; min-height:130px; padding:16px; border:2px solid var(--line); border-radius:16px;
-    background:var(--surface); color:var(--ink); font:inherit; font-size:1.05rem; line-height:1.65; resize:vertical;
+  .link-btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:6px 10px; color:var(--sub); font-family:var(--font-sans); font-size:.95rem; text-decoration:underline; text-underline-offset:3px;}
+  .card{
+    background:var(--surface); background-image:var(--grain);
+    border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;
   }
-  textarea::placeholder{color:var(--sub); opacity:.85;}
+  .muted{color:var(--sub);}
+  .chip{display:inline-flex; align-items:center; gap:6px; padding:5px 14px; border-radius:999px; background:var(--gold-soft); color:#7a5236; border:1px solid #e6d3b0; font-family:var(--font-sans); font-weight:700; font-size:.92rem;}
+  @media (prefers-color-scheme: dark){ .chip{color:#f0d6b8; border-color:#5a4530;} }
+  textarea{
+    width:100%; min-height:130px; padding:16px; border:2px solid var(--line-strong); border-radius:16px;
+    background:var(--surface); color:var(--ink); font-family:var(--font-serif); font-size:1.05rem; line-height:1.68; resize:vertical;
+  }
+  textarea::placeholder{color:var(--sub); opacity:.8;}
   textarea.short{min-height:64px;}
-  label.field-label{display:block; font-weight:700; margin:18px 0 8px;}
+  label.field-label{display:block; font-family:var(--font-sans); font-weight:700; margin:18px 0 8px;}
 
   /* ---------- home ---------- */
-  .top-row{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:6px;}
-  .date-text{color:var(--sub); font-size:.98rem; font-weight:600;}
-  .font-toggle{
-    display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:8px 16px;
-    border:2px solid var(--line); border-radius:999px; background:var(--surface); font-weight:700; font-size:.95rem;
+  .top-row{display:flex; align-items:center; gap:12px; margin-bottom:8px;}
+  .top-row::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, var(--line-strong), transparent);}
+  .date-text{color:var(--sub); font-family:var(--font-serif); font-size:.96rem; font-weight:700; letter-spacing:.01em;}
+  .hero{
+    position:relative; overflow:hidden; margin-top:12px; padding:32px 24px 28px; border-radius:28px;
+    color:#fff8ec; box-shadow:0 18px 38px rgba(70,45,25,.26);
+    background-color:#4f3a2c;
+    background-image:var(--grain), radial-gradient(420px 300px at 88% 0%, rgba(226,170,110,.34), transparent 70%), linear-gradient(150deg, #6b4c37 0%, #4c3728 58%, #3c2c20 100%);
   }
-  .font-toggle .aa{font-size:1.15rem; line-height:1;}
-  .font-toggle[aria-pressed="true"]{background:var(--primary); color:var(--primary-ink); border-color:var(--primary);}
-  .hero{position:relative; overflow:hidden; margin-top:14px; padding:30px 24px 26px; border-radius:26px; background:var(--primary); color:#fff; box-shadow:var(--shadow);}
-  @media (prefers-color-scheme: dark){ .hero{background:#234534; color:#eef6ef;} }
-  .hero .leaf{position:absolute; right:-18px; top:-14px; opacity:.22; pointer-events:none;}
-  .hero .leaf2{position:absolute; right:64px; bottom:-30px; opacity:.14; transform:rotate(40deg); pointer-events:none;}
-  .hero h1{font-size:1.72rem; font-weight:800; position:relative;}
-  .hero .question{position:relative; margin-top:14px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.14); font-size:1.08rem; line-height:1.65;}
-  .hero .question .q-label{display:block; font-size:.88rem; font-weight:700; letter-spacing:.04em; opacity:.9; margin-bottom:4px;}
-  .hero .btn{margin-top:20px; background:#fff; color:#24553e; position:relative;}
-  @media (prefers-color-scheme: dark){ .hero .btn{background:#e9f4ea; color:#1d4030;} }
+  .hero .leaf{position:absolute; right:-18px; top:-14px; opacity:.20; pointer-events:none; color:#f3d9a8;}
+  .hero .leaf2{position:absolute; right:64px; bottom:-30px; opacity:.12; transform:rotate(40deg); pointer-events:none; color:#f3d9a8;}
+  .hero h1{font-size:1.8rem; font-weight:700; position:relative; color:#fff9ef; letter-spacing:-.01em; line-height:1.36;}
+  .hero .hero-script{position:relative; margin-top:6px; font-family:var(--font-hand); font-size:1.12rem; color:#f0d6ad; opacity:.95;}
+  .hero .question{position:relative; margin-top:14px; padding:16px 18px; border-radius:16px; background:rgba(255,246,232,.13); border:1px solid rgba(255,240,220,.24); font-family:var(--font-serif); font-size:1.08rem; line-height:1.66; color:#fff6e8;}
+  .hero .question .q-label{display:block; font-family:var(--font-sans); font-size:.82rem; font-weight:700; letter-spacing:.06em; color:#f0d6ad; margin-bottom:4px;}
+  .hero .btn{margin-top:20px; background:#fbf3e4; color:#4a3223; position:relative; box-shadow:0 8px 18px rgba(30,18,10,.25);}
   .guide{margin-top:18px;}
-  .guide h2{font-size:1.12rem; margin-bottom:10px;}
-  .guide ol{margin:0; padding-left:1.35em;}
+  .guide h2{font-size:1.14rem; margin-bottom:10px;}
+  .guide ol{margin:0; padding-left:1.35em; font-size:.98rem;}
   .guide li{margin:6px 0;}
   .guide .btn{margin-top:14px;}
-  .home-note{margin-top:18px; text-align:center; color:var(--sub); font-size:.95rem;}
+  .home-note{margin-top:18px; text-align:center; color:var(--sub); font-size:.92rem; line-height:1.7;}
   .app-share{margin-top:22px; padding:22px; text-align:center;}
   .app-share h2{font-size:1.18rem; margin-bottom:6px;}
-  .app-share p{margin:0 0 16px; color:var(--sub);}
-  .app-share .btn{min-height:68px; font-size:1.18rem;}
+  .app-share p{margin:0 0 16px; color:var(--sub); font-size:.96rem;}
+  .app-share .btn{min-height:68px; font-size:1.14rem;}
   .app-share-status{margin:14px 0 0 !important; font-weight:700; color:var(--ink) !important;}
   .app-share-status:empty{display:none;}
   .install-guide{
     margin-top:16px; padding:24px 22px; border-radius:26px;
-    background:var(--primary-soft); border:2.5px solid var(--primary); box-shadow:var(--shadow);
+    background:linear-gradient(160deg, #f9eed7, #f5e6cd); border:2.5px solid #d8b26a; box-shadow:var(--shadow);
   }
-  .install-guide h2{font-size:1.32rem; margin-bottom:8px;}
-  .install-guide p{margin:0; font-size:1.05rem; line-height:1.7;}
-  .install-guide .btn{min-height:72px; margin-top:18px; font-size:1.22rem; border-radius:18px;}
-  .install-steps{
-    margin-top:18px; padding:20px; border-radius:18px;
-    background:var(--surface); border:1.5px solid var(--line);
-  }
-  .install-steps h3{font-size:1.12rem; margin-bottom:12px;}
-  .install-steps ol{margin:0; padding-left:1.45em; font-size:1.06rem; line-height:1.75;}
+  @media (prefers-color-scheme: dark){ .install-guide{background:linear-gradient(160deg, #3a2f1f, #2e261b); border-color:#7a6238;} }
+  .install-guide h2{font-size:1.3rem; margin-bottom:8px;}
+  .install-guide p{margin:0; font-size:1.02rem; line-height:1.7;}
+  .install-guide .btn{min-height:72px; margin-top:18px; font-size:1.2rem; border-radius:18px;}
+  .install-steps{margin-top:18px; padding:20px; border-radius:18px; background:var(--surface); border:1.5px solid var(--line);}
+  .install-steps h3{font-size:1.1rem; margin-bottom:12px;}
+  .install-steps ol{margin:0; padding-left:1.45em; font-size:1.04rem; line-height:1.75;}
   .install-steps li{margin:10px 0;}
-  .install-steps li::marker{font-weight:900; color:var(--primary);}
-  .install-steps .iphone-note{
-    margin-top:16px; padding-top:16px; border-top:1.5px solid var(--line);
-    font-size:1.02rem; line-height:1.7;
-  }
+  .install-steps li::marker{font-weight:900; color:var(--accent);}
+  .install-steps .iphone-note{margin-top:16px; padding-top:16px; border-top:1.5px solid var(--line); font-size:1rem; line-height:1.7;}
   .install-status{margin-top:14px !important; font-weight:700;}
   .install-status:empty{display:none;}
-  .today-done{margin-top:18px; display:flex; gap:14px; align-items:center;}
-  .today-done img{width:72px; height:72px; object-fit:cover; border-radius:14px; flex:none;}
-  .today-done .thumb-fallback{width:72px; height:72px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2rem; flex:none;}
-  .today-done p{margin:2px 0;}
+  .today-done{margin-top:18px; display:flex; gap:14px; align-items:center; padding:16px 18px;}
+  .today-done img{width:76px; height:76px; object-fit:cover; border-radius:14px; flex:none; border:2px solid var(--surface); box-shadow:0 3px 8px rgba(92,64,36,.18);}
+  .today-done .thumb-fallback{width:76px; height:76px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2rem; flex:none;}
+  .today-done p{margin:2px 0; font-size:.96rem;}
+  .today-done .link-btn{padding-left:0; justify-content:flex-start;}
 
   /* ---------- flow ---------- */
   .flow-head{display:flex; align-items:center; gap:10px; margin-bottom:8px;}
   .back-btn{
     display:inline-flex; align-items:center; gap:4px; min-height:48px; padding:8px 16px 8px 10px;
-    border:2px solid var(--line); border-radius:999px; background:var(--surface); font-weight:700; font-size:.98rem;
+    border:2px solid var(--line-strong); border-radius:999px; background:var(--surface); font-weight:700; font-size:.95rem;
+    box-shadow:0 3px 8px rgba(92,64,36,.08);
   }
   .steps{display:flex; gap:6px; margin:14px 0 20px;}
-  .steps .step{flex:1; text-align:center; font-size:.82rem; font-weight:700; color:var(--sub); padding-top:10px; position:relative;}
+  .steps .step{flex:1; text-align:center; font-family:var(--font-sans); font-size:.78rem; font-weight:700; color:var(--sub); padding-top:10px; position:relative;}
   .steps .step::before{content:""; position:absolute; top:0; left:0; right:0; height:5px; border-radius:99px; background:var(--line);}
-  .steps .step.done{color:var(--primary);}
-  .steps .step.done::before{background:var(--primary);}
-  .steps .step.now{color:var(--accent);}
+  .steps .step.done{color:var(--sage);}
+  .steps .step.done::before{background:var(--sage);}
+  .steps .step.now{color:var(--accent-deep);}
   .steps .step.now::before{background:var(--accent);}
-  .flow-title{font-size:1.45rem; font-weight:800; margin-bottom:8px;}
-  .flow-sub{color:var(--sub); margin:0 0 18px;}
+  .flow-title{font-size:1.45rem; font-weight:700; margin-bottom:8px;}
+  .flow-sub{color:var(--sub); margin:0 0 18px; font-size:.98rem;}
 
   label.btn{cursor:pointer;}
   .file-input-hidden{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden;}
-  .photo-guide{margin:12px 4px 0; text-align:center; color:var(--sub); font-size:.98rem; line-height:1.65;}
-  .chrome-guide{margin:0 0 20px; padding:20px; border-radius:var(--radius); background:var(--accent-soft); border:2px solid var(--accent);}
-  .chrome-guide h3{font-size:1.12rem; margin-bottom:8px;}
-  .chrome-guide p{margin:0; line-height:1.7;}
+  .photo-guide{margin:12px 4px 0; text-align:center; color:var(--sub); font-family:var(--font-sans); font-size:.94rem; line-height:1.65;}
+  .chrome-guide{margin:0 0 20px; padding:20px; border-radius:var(--radius); background:var(--gold-soft); border:2px solid #d8b26a;}
+  .chrome-guide h3{font-size:1.1rem; margin-bottom:8px;}
+  .chrome-guide p{margin:0; line-height:1.7; font-size:.96rem;}
   .chrome-guide .btn{margin-top:16px; text-decoration:none;}
-  .photo-preview{margin-top:16px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface2);}
+  .photo-preview{margin-top:16px; border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); background:var(--surface2); box-shadow:var(--shadow-sm);}
   .photo-preview img{display:block; width:100%; max-height:420px; object-fit:cover;}
-  .photo-empty{padding:38px 20px; text-align:center; color:var(--sub);}
+  .photo-empty{padding:38px 20px; text-align:center; color:var(--sub); font-family:var(--font-sans); font-size:.96rem;}
   .photo-empty .big-emoji{font-size:2.6rem; display:block; margin-bottom:8px;}
 
   .emotion-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .emotion-btn{
-    min-height:96px; padding:16px 10px; border-radius:18px; background:var(--surface);
-    border:2.5px solid var(--line); font-size:1.18rem; font-weight:800;
+    position:relative; min-height:100px; padding:16px 10px; border-radius:20px;
+    background:var(--em-bg, #f7efe1); border:2.5px solid var(--em-bd, #d9c7a9); color:var(--em-ink, #2e2720);
+    font-family:var(--font-serif); font-size:1.16rem; font-weight:700;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
-    transition:border-color .12s ease, background .12s ease, transform .12s ease;
+    box-shadow:0 4px 12px rgba(92,64,36,.10);
+    transition:border-color .14s ease, background .14s ease, transform .12s ease, box-shadow .14s ease;
   }
-  .emotion-btn .emo{font-size:2rem; line-height:1.1;}
+  .emotion-btn .emo{font-size:1.9rem; line-height:1.1;}
   .emotion-btn:active{transform:scale(.98);}
-  .emotion-btn.selected{border-color:var(--primary); background:var(--primary-soft);}
+  .emotion-btn.selected{border-color:var(--em-deep, #c2694b); box-shadow:0 0 0 4px var(--em-ring, rgba(194,105,75,.22)), 0 10px 20px rgba(92,64,36,.16); transform:translateY(-1px);}
+  .emotion-btn.selected::after{
+    content:"✓"; position:absolute; top:9px; right:10px; width:28px; height:28px; border-radius:50%;
+    background:var(--em-deep, #c2694b); color:#fff; font-family:var(--font-sans); font-size:1rem; font-weight:900; line-height:1;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(60,40,20,.25);
+  }
+  @media (prefers-color-scheme: dark){
+    .emotion-btn{background:color-mix(in srgb, var(--em-deep, #c2694b) 16%, var(--surface)); border-color:color-mix(in srgb, var(--em-deep, #c2694b) 42%, var(--surface)); color:var(--ink);}
+    .emotion-btn.selected{border-color:var(--em-deep, #c2694b);}
+  }
 
   .candidate{
     display:block; width:100%; text-align:left; padding:18px; margin-top:12px; border-radius:16px;
-    background:var(--surface); border:2.5px solid var(--line); font-size:1.06rem; line-height:1.65;
+    background:var(--surface); border:2.5px solid var(--line); font-family:var(--font-serif); font-size:1.05rem; line-height:1.66;
   }
-  .candidate.selected{border-color:var(--primary); background:var(--primary-soft);}
-  .candidate .pick{display:block; font-size:.85rem; font-weight:800; color:var(--primary); margin-bottom:4px;}
+  .candidate.selected{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px rgba(194,105,75,.15);}
+  .candidate .pick{display:block; font-family:var(--font-sans); font-size:.82rem; font-weight:800; color:var(--accent-deep); margin-bottom:4px;}
   .seed-box{margin-top:22px; padding:20px; border-radius:16px; background:var(--accent-soft); border:1.5px dashed var(--accent);}
   .seed-box h3{font-size:1.05rem; margin-bottom:6px;}
-  .seed-box p{margin:0 0 12px; font-size:1.08rem;}
+  .seed-box p{margin:0 0 12px; font-family:var(--font-sans); font-size:.95rem; color:var(--sub);}
+  .seed-box textarea{background:var(--surface);}
   .care-card{margin-top:14px; padding:18px; border-radius:16px; background:var(--surface2); border:1px solid var(--line);}
-  .care-card h3{font-size:1.05rem; display:flex; align-items:center; gap:10px;}
+  .care-card h3{font-size:1.04rem; display:flex; align-items:center; gap:10px;}
   .care-card .num{
-    flex:none; width:32px; height:32px; border-radius:50%; background:var(--primary); color:var(--primary-ink);
-    display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800;
-    font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    flex:none; width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff8ee;
+    display:inline-flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800; font-family:var(--font-sans);
   }
-  .care-card p{margin:8px 0 12px; color:var(--sub);}
-  .care-card textarea{min-height:58px; padding:12px 14px;}
+  .care-card p{margin:8px 0 12px; color:var(--sub); font-family:var(--font-sans); font-size:.93rem;}
+  .care-card textarea{min-height:58px; padding:12px 14px; background:var(--surface);}
 
   /* ---------- record card ---------- */
   .record-card{overflow:hidden; padding:0;}
-  .record-card .rc-photo{width:100%; max-height:380px; object-fit:cover; display:block;}
+  .record-card .rc-photo{width:100%; max-height:380px; object-fit:cover; display:block; background:var(--surface2);}
   .record-card .rc-body{padding:22px;}
-  .record-card .rc-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--sub); font-size:.95rem; margin-bottom:12px;}
-  .record-card .rc-line{font-family:"Noto Serif KR",Georgia,serif; font-size:1.34rem; font-weight:700; line-height:1.55; margin:0 0 14px;}
-  .record-card .rc-memo{margin:0 0 10px; white-space:pre-wrap;}
-  .record-card .rc-seed{margin:14px 0 0; padding:14px 16px; border-radius:14px; background:var(--accent-soft); font-size:1rem; white-space:pre-wrap;}
-  .record-card .rc-seed b{display:block; font-size:.85rem; color:var(--accent); margin-bottom:3px;}
-  .record-card .rc-care{margin:14px 0 0; padding:0; list-style:none;}
+  .record-card .rc-meta{display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:var(--sub); font-family:var(--font-sans); font-size:.92rem; margin-bottom:12px;}
+  .record-card .rc-line{font-family:var(--font-serif); font-size:1.34rem; font-weight:700; line-height:1.58; margin:0 0 14px; color:var(--ink);}
+  .record-card .rc-memo{margin:0 0 10px; white-space:pre-wrap; color:var(--ink-soft);}
+  .record-card .rc-seed{margin:14px 0 0; padding:14px 16px; border-radius:14px; background:var(--gold-soft); border:1px solid #ead8b2; font-size:1rem; white-space:pre-wrap;}
+  @media (prefers-color-scheme: dark){ .record-card .rc-seed{border-color:#5a4530;} }
+  .record-card .rc-seed b{display:block; font-family:var(--font-sans); font-size:.82rem; color:#9a6a2c; margin-bottom:3px;}
+  .record-card .rc-care{margin:14px 0 0; padding:0; list-style:none; font-size:.96rem;}
   .record-card .rc-care li{margin:6px 0; padding-left:1.1em; position:relative;}
-  .record-card .rc-care li::before{content:"·"; position:absolute; left:.25em; font-weight:900; color:var(--primary);}
-  .record-card .rc-care b{color:var(--primary);}
+  .record-card .rc-care li::before{content:"·"; position:absolute; left:.25em; font-weight:900; color:var(--accent);}
+  .record-card .rc-care b{color:var(--accent-deep);}
+
   .send-box{margin-top:20px;}
+  .send-box h2{font-size:1.22rem; margin-bottom:6px;}
+  .send-box > p{margin:0; color:var(--sub); font-size:.95rem;}
+  .postcard-styles{display:grid; gap:10px; margin:16px 0 4px;}
+  .ps-tab{
+    display:flex; align-items:center; gap:14px; width:100%; text-align:left; padding:11px 14px 11px 12px;
+    border-radius:18px; background:var(--surface2); border:2.5px solid var(--line); color:var(--ink);
+    transition:border-color .14s ease, background .14s ease, transform .12s ease, box-shadow .14s ease;
+  }
+  .ps-tab:active{transform:scale(.99);}
+  .ps-tab.selected{border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 3px rgba(194,105,75,.15), var(--shadow-sm);}
+  .ps-thumb{flex:none; width:56px; height:70px; border-radius:8px; box-shadow:0 3px 8px rgba(92,64,36,.2); display:block;}
+  .ps-text{display:flex; flex-direction:column; min-width:0; gap:1px; font-family:var(--font-sans);}
+  .ps-check{font-size:.76rem; font-weight:800; color:var(--accent-deep); min-height:1.15em; line-height:1.15;}
+  .ps-name{font-family:var(--font-serif); font-weight:700; font-size:1.06rem; line-height:1.32;}
+  .ps-desc{font-size:.85rem; color:var(--sub); line-height:1.42;}
   .text-choice{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 14px;}
   .text-choice.three{grid-template-columns:repeat(3,1fr); margin:8px 0 6px;}
   .text-choice.four{grid-template-columns:1fr 1fr; margin:8px 0 6px;}
-  .text-choice button{min-height:64px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1.05rem; line-height:1.35;}
-  .text-choice.four button{min-height:124px; padding:14px 10px 12px; border-radius:16px;}
+  .text-choice button{min-height:64px; padding:10px 8px; border-radius:14px; border:2.5px solid var(--line); background:var(--surface); font-weight:800; font-size:1.02rem; line-height:1.35;}
+  .text-choice.four button{min-height:120px; padding:14px 10px 12px; border-radius:16px;}
   .text-choice button .choice-sample{display:block; line-height:1.25;}
   .text-choice button .choice-example{display:block; line-height:1.3; margin-top:2px; opacity:.92;}
-  .text-choice button small{display:block; font-size:.85rem; font-weight:600; opacity:.75; margin-top:6px;}
-  .choice-label{margin:18px 0 0 !important; font-weight:800; color:var(--ink) !important;}
-  .text-choice button.selected{border-color:var(--primary); background:var(--primary-soft); color:var(--primary);}
-  @media (prefers-color-scheme: dark){ .text-choice button.selected{color:#bfe3cc;} }
+  .text-choice button small{display:block; font-family:var(--font-sans); font-size:.8rem; font-weight:600; opacity:.75; margin-top:6px;}
+  .choice-label{margin:18px 0 0 !important; font-family:var(--font-sans); font-weight:800; font-size:.95rem; color:var(--ink) !important;}
+  .text-choice button.selected{border-color:var(--accent); background:var(--accent-soft); color:var(--accent-deep);}
+  @media (prefers-color-scheme: dark){ .text-choice button.selected{color:var(--accent-deep);} }
   .preview-wrap{margin-top:14px;}
-  .preview-wrap img:not([src]){display:none;}
-  .preview-wrap img{display:block; width:100%; height:auto; border-radius:18px; border:1px solid var(--line); box-shadow:var(--shadow); background:var(--surface2);}
-  .preview-note{margin-top:10px !important; text-align:center; font-size:.95rem;}
-  .send-box h2{font-size:1.18rem; margin-bottom:6px;}
-  .send-box p{margin:0; color:var(--sub);}
+  .preview-wrap img{display:block; width:100%; aspect-ratio:4 / 5; height:auto; object-fit:cover; border-radius:18px; border:1px solid var(--line); box-shadow:0 16px 36px rgba(92,64,36,.22); background:var(--surface2);}
+  .preview-note{margin-top:10px !important; text-align:center; font-family:var(--font-sans); font-size:.88rem; color:var(--sub) !important;}
+  .edit-box{margin-top:20px; padding:18px 16px 8px; border-radius:18px; background:var(--surface2); border:1px solid var(--line);}
+  .edit-box h3{font-size:1.02rem;}
+  .edit-box > p{margin:4px 0 0; font-family:var(--font-sans); font-size:.86rem; line-height:1.55;}
+  .edit-box label.field-label{margin-top:12px; font-size:.92rem;}
+  .edit-box textarea{background:var(--surface);}
+  .copy-btn{margin-top:14px;}
+  .share-status{margin-top:12px !important; text-align:center; font-family:var(--font-sans); font-weight:700; font-size:.95rem; color:var(--ink) !important;}
+  .share-status:empty{display:none;}
 
   /* ---------- lists ---------- */
-  .page-title{font-size:1.5rem; font-weight:800; margin:6px 0 6px;}
-  .page-sub{color:var(--sub); margin:0 0 18px;}
+  .page-title{font-size:1.5rem; font-weight:700; margin:6px 0 6px;}
+  .page-sub{color:var(--sub); margin:0 0 18px; font-size:.96rem;}
   .record-item{
     display:flex; gap:14px; align-items:center; width:100%; text-align:left; padding:14px;
-    background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:12px; box-shadow:var(--shadow);
+    background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-top:12px; box-shadow:var(--shadow-sm);
   }
-  .record-item img{width:76px; height:76px; object-fit:cover; border-radius:14px; flex:none;}
+  .record-item img{width:76px; height:76px; object-fit:cover; border-radius:14px; flex:none; border:2px solid var(--surface2);}
   .record-item .thumb-fallback{width:76px; height:76px; border-radius:14px; background:var(--primary-soft); display:flex; align-items:center; justify-content:center; font-size:2.1rem; flex:none;}
-  .record-item .ri-date{color:var(--sub); font-size:.9rem; font-weight:700;}
-  .record-item .ri-line{font-weight:700; font-size:1.05rem; line-height:1.5; margin-top:2px;}
+  .record-item .ri-date{color:var(--sub); font-family:var(--font-sans); font-size:.86rem; font-weight:700;}
+  .record-item .ri-line{font-weight:700; font-size:1.04rem; line-height:1.52; margin-top:2px;}
   .empty{margin-top:22px; padding:36px 22px; text-align:center; color:var(--sub);}
   .empty .big-emoji{font-size:2.6rem; display:block; margin-bottom:10px;}
-  .empty p{margin:4px 0;}
-  .dikasi-item{margin-top:14px; padding:20px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow);}
+  .empty p{margin:4px 0; font-family:var(--font-sans); font-size:.96rem;}
+  .dikasi-item{margin-top:14px; padding:20px; width:100%; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow-sm);}
   .dikasi-item img{width:100%; max-height:240px; object-fit:cover; border-radius:14px; margin-bottom:14px; display:block;}
-  .dikasi-item .dk-seed{font-family:"Noto Serif KR",Georgia,serif; font-size:1.22rem; font-weight:700; line-height:1.6;}
-  .dikasi-item .dk-meta{color:var(--sub); font-size:.92rem; margin-top:10px;}
+  .dikasi-item .dk-seed{font-family:var(--font-serif); font-size:1.22rem; font-weight:700; line-height:1.62;}
+  .dikasi-item .dk-meta{color:var(--sub); font-family:var(--font-sans); font-size:.9rem; margin-top:10px;}
 
   /* ---------- month ---------- */
-  .bar-row{display:grid; grid-template-columns:92px 1fr 44px; align-items:center; gap:12px; margin:14px 0; font-weight:700;}
+  .bar-row{display:grid; grid-template-columns:100px 1fr 46px; align-items:center; gap:12px; margin:14px 0; font-family:var(--font-sans); font-weight:700; font-size:.95rem;}
   .bar-track{height:22px; border-radius:99px; background:var(--surface2); border:1px solid var(--line); overflow:hidden;}
-  .bar-fill{height:100%; border-radius:99px; background:var(--primary); min-width:0; transition:width .5s ease;}
+  .bar-fill{height:100%; border-radius:99px; min-width:0; transition:width .5s ease;}
   .bar-count{text-align:right; color:var(--sub);}
   .cheer{margin-top:20px; padding:22px; border-radius:var(--radius); background:var(--accent-soft); border:1px solid var(--accent);}
-  .cheer p{margin:0; font-size:1.1rem; line-height:1.7;}
+  .cheer p{margin:0; font-size:1.08rem; line-height:1.72;}
 
   /* ---------- bottom nav ---------- */
   .bottom-nav{
     position:fixed; left:0; right:0; bottom:0; z-index:40;
-    background:var(--surface); border-top:1.5px solid var(--line);
+    background:var(--header-bg); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-top:1.5px solid var(--line); box-shadow:0 -6px 20px rgba(92,64,36,.08);
     padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
   }
   .bottom-nav .nav-inner{max-width:680px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr);}
@@ -266,30 +367,45 @@
   }
   html.big .nav-btn{font-size:17px;}
   .nav-btn svg{width:25px; height:25px;}
-  .nav-btn.active{color:var(--primary);}
-  .footer{margin-top:30px; text-align:center; color:var(--sub); font-size:.92rem; line-height:1.7;}
+  .nav-btn.active{color:var(--accent-deep);}
+  .footer{margin-top:30px; text-align:center; color:var(--sub); font-size:.9rem; line-height:1.7;}
+  .footer .footer-sig{font-family:var(--font-hand); font-size:1.1em; color:var(--accent-deep);}
 
   /* ---------- toast & modal ---------- */
   .toast{
     position:fixed; left:50%; transform:translateX(-50%) translateY(20px); z-index:60;
     bottom:calc(104px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
-    background:var(--ink); color:var(--bg); padding:14px 22px; border-radius:14px; font-weight:700;
+    background:#3b2c20; color:#fdf3e3; padding:14px 22px; border-radius:14px; font-family:var(--font-sans); font-weight:700;
     max-width:min(92vw, 520px); text-align:center; opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
-    box-shadow:var(--shadow); font-size:1rem;
+    box-shadow:0 12px 28px rgba(40,25,10,.32); font-size:1rem;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
-  .modal-backdrop{
-    position:fixed; inset:0; z-index:70; background:rgba(20,30,24,.55);
-    display:flex; align-items:center; justify-content:center; padding:20px;
-  }
+  .modal-backdrop{position:fixed; inset:0; z-index:70; background:rgba(30,20,12,.58); display:flex; align-items:center; justify-content:center; padding:20px;}
   .modal{background:var(--surface); border-radius:22px; padding:26px 22px; max-width:440px; width:100%; box-shadow:var(--shadow);}
   .modal h2{font-size:1.25rem; margin-bottom:8px;}
-  .modal p{margin:0; color:var(--sub);}
+  .modal p{margin:0; color:var(--sub); font-family:var(--font-sans); font-size:.95rem;}
   .btn.danger{background:var(--danger); color:#fff;}
+  @media (prefers-color-scheme: dark){
+    .btn{background:linear-gradient(150deg, #e9d6b8, #cfb693); color:#241b13; box-shadow:0 6px 16px rgba(0,0,0,.35);}
+    .btn.accent{background:linear-gradient(150deg, #e09a7b, #cb7d60); color:#241209;}
+    .btn.secondary{background:var(--surface); color:var(--ink); box-shadow:0 3px 10px rgba(0,0,0,.3);}
+  }
   @media (prefers-reduced-motion: reduce){ *{transition:none !important;} }
 </style>
 </head>
 <body>
+<header class="app-header" id="appHeader">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-seal" aria-hidden="true">한</span>
+      <span class="brand-text"><span class="brand-top">오늘,</span><span class="brand-main">내 마음 한 줄</span></span>
+    </div>
+    <button type="button" class="font-toggle" id="fontToggle" aria-pressed="false" aria-label="글씨 크기: 보통. 누르면 크게 바뀝니다.">
+      <span class="ft-side ft-small">보통</span>
+      <span class="ft-side ft-large"><span class="ft-a">가</span> 크게</span>
+    </button>
+  </div>
+</header>
 <div class="wrap" id="app"></div>
 
 <nav class="bottom-nav" aria-label="주 메뉴">
@@ -357,6 +473,26 @@ var EMOTIONS = [
     cheer:"허전함이 자주 느껴진 한 달이었네요. 비어 있는 자리는 새 이야기가 들어올 자리이기도 해요. 좋아하는 것 하나를 그 자리에 살며시 놓아 보세요." }
 ];
 
+/* pastel emotion palette — used for the emotion buttons and the postcard scenes */
+var EMOTION_THEMES = {
+  "기쁨":   { bg:"#fbecc8", bd:"#ecd193", deep:"#cf9a36", ink:"#6f4d10", ring:"rgba(207,154,54,.26)",
+              ill:{ sky:"#fff8e6", soft:"#fdf1d3", mid:"#f2c66d", deep:"#d39a2f", hill:"#e8c583" } },
+  "설렘":   { bg:"#fbe3e4", bd:"#efb7bb", deep:"#d4757f", ink:"#7c3c45", ring:"rgba(212,117,127,.26)",
+              ill:{ sky:"#fff5f4", soft:"#fdeceb", mid:"#f0b1b6", deep:"#d4757f", hill:"#e9b9bd" } },
+  "평온":   { bg:"#e6efdd", bd:"#b9cda9", deep:"#6f9160", ink:"#3f5a34", ring:"rgba(111,145,96,.26)",
+              ill:{ sky:"#f8fbf3", soft:"#eef4e7", mid:"#bcd3ac", deep:"#7d9c6c", hill:"#b3c9a4" } },
+  "슬픔":   { bg:"#e3ecf5", bd:"#b3c8dd", deep:"#6a8cb0", ink:"#38536f", ring:"rgba(106,140,176,.26)",
+              ill:{ sky:"#f4f8fc", soft:"#eaf1f8", mid:"#b4c9de", deep:"#7493b4", hill:"#a9bfd6" } },
+  "외로움": { bg:"#eee6f5", bd:"#c8b5de", deep:"#9a82bd", ink:"#55416f", ring:"rgba(154,130,189,.26)",
+              ill:{ sky:"#faf7fd", soft:"#f2ecf8", mid:"#cab8e0", deep:"#9a82bd", hill:"#c0aed8" } },
+  "감사":   { bg:"#f9efd2", bd:"#e6cd8f", deep:"#c1933a", ink:"#6d521a", ring:"rgba(193,147,58,.26)",
+              ill:{ sky:"#fffaf0", soft:"#fcf3dc", mid:"#e9cf94", deep:"#c1933a", hill:"#e3c98e" } },
+  "희망":   { bg:"#e3f1dc", bd:"#afd29e", deep:"#6aa65a", ink:"#355f2b", ring:"rgba(106,166,90,.26)",
+              ill:{ sky:"#f7fcf4", soft:"#ebf6e5", mid:"#b6d6a6", deep:"#6aa65a", hill:"#acd09b" } },
+  "허전함": { bg:"#ece8e1", bd:"#c6bdb1", deep:"#9b8f80", ink:"#544c43", ring:"rgba(155,143,128,.28)",
+              ill:{ sky:"#faf8f4", soft:"#f0ede7", mid:"#cbc2b6", deep:"#9b8f80", hill:"#c2b9ac" } }
+};
+
 var QUESTIONS = [
   "오늘 나를 웃게 한 것은 무엇인가요?",
   "오늘 고마웠던 사람은 누구인가요?",
@@ -392,7 +528,7 @@ var STORE_KEY = "oneul-maeum-records-v1";
 var SETTING_KEY = "oneul-maeum-settings-v1";
 
 /* ================= state ================= */
-var settings = loadJSON(SETTING_KEY, { big:false, guideSeen:false });
+var settings = loadJSON(SETTING_KEY, { big:false, guideSeen:false, postcardStyle:"polaroid" });
 var records = loadJSON(STORE_KEY, []);
 var view = "home";
 var detailId = null;
@@ -431,6 +567,9 @@ function saveJSON(key, value){
 function emotionOf(name){
   for (var i=0;i<EMOTIONS.length;i++) if (EMOTIONS[i].name===name) return EMOTIONS[i];
   return EMOTIONS[2];
+}
+function emTheme(name){
+  return EMOTION_THEMES[name] || EMOTION_THEMES["평온"];
 }
 function esc(s){
   return String(s==null?"":s).replace(/[&<>"']/g, function(c){
@@ -564,8 +703,7 @@ function renderHome(app){
   var todays = records.filter(function(r){ return isToday(r.date); });
   var html = chromeGuideHTML();
 
-  html += '<div class="top-row"><div class="date-text">'+fmtDate(now.toISOString())+'</div>'
-        + '<button type="button" class="font-toggle" id="fontToggle" aria-pressed="'+settings.big+'"><span class="aa">가</span> 글씨 크게</button></div>';
+  html += '<div class="top-row"><div class="date-text">'+fmtDate(now.toISOString())+'</div></div>';
 
   html += installGuideHTML();
 
@@ -573,6 +711,7 @@ function renderHome(app){
         + '<svg class="leaf" width="150" height="150" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22v-9M12 13C12 8.5 8.5 5.5 3.5 5.5c0 5 3 7.5 8.5 7.5ZM12 10.5C12 6 15.5 3 20.5 3c0 5-3 7.5-8.5 7.5Z"/></svg>'
         + '<svg class="leaf2" width="110" height="110" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22v-9M12 13C12 8.5 8.5 5.5 3.5 5.5c0 5 3 7.5 8.5 7.5ZM12 10.5C12 6 15.5 3 20.5 3c0 5-3 7.5-8.5 7.5Z"/></svg>'
         + '<h1>오늘, 내 마음은<br>어떤가요?</h1>'
+        + '<p class="hero-script">오늘 마음에 남은 것을 한 줄로 적어 보세요</p>'
         + '<div class="question"><span class="q-label">오늘의 질문</span>'+esc(todayQuestion())+'</div>'
         + '<button type="button" class="btn" id="startBtn">📷 '+(inProgress ? "이어서 기록하기" : "오늘의 사진 남기기")+'</button>'
         + '</section>';
@@ -581,7 +720,7 @@ function renderHome(app){
     html += '<section class="card guide"><h2>이렇게 사용해요</h2><ol>'
           + '<li>오늘 마음에 남은 사진 한 장을 고르세요. 사진이 없어도 괜찮아요.</li>'
           + '<li>지금 마음과 가까운 감정을 고르고, 한두 문장 적어 보세요.</li>'
-          + '<li>한 줄 문장을 완성하고, 카카오톡으로 보내기 버튼을 눌러 나에게 보내 보세요.</li></ol>'
+          + '<li>한 줄 문장을 완성하고, 예쁜 엽서로 저장하거나 카카오톡으로 보내 보세요.</li></ol>'
           + '<button type="button" class="btn secondary small" id="guideOk">알겠어요</button></section>';
   }
 
@@ -602,13 +741,6 @@ function renderHome(app){
   html += footerHTML();
   app.innerHTML = html;
 
-  document.getElementById("fontToggle").addEventListener("click", function(){
-    settings.big = !settings.big;
-    saveJSON(SETTING_KEY, settings);
-    applyFontSize();
-    this.setAttribute("aria-pressed", settings.big);
-    toast(settings.big ? "글씨를 크게 했어요." : "글씨를 원래 크기로 했어요.");
-  });
   bindInstallGuide();
   document.getElementById("startBtn").addEventListener("click", function(){ go("photo"); });
   var g = document.getElementById("guideOk");
@@ -661,6 +793,21 @@ function shareApp(){
 }
 function applyFontSize(){
   document.documentElement.classList.toggle("big", !!settings.big);
+  var btn = document.getElementById("fontToggle");
+  if (btn){
+    btn.setAttribute("aria-pressed", settings.big ? "true" : "false");
+    btn.setAttribute("aria-label", settings.big ? "글씨 크기: 크게. 누르면 보통 크기로 바뀝니다." : "글씨 크기: 보통. 누르면 크게 바뀝니다.");
+  }
+}
+function bindFontToggle(){
+  var btn = document.getElementById("fontToggle");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    settings.big = !settings.big;
+    saveJSON(SETTING_KEY, settings);
+    applyFontSize();
+    toast(settings.big ? "글씨를 크게 했어요." : "글씨를 원래 크기로 되돌렸어요.");
+  });
 }
 
 /* ================= photo ================= */
@@ -739,8 +886,9 @@ function renderEmotion(app){
     + '<p class="flow-sub">정답은 없어요. 지금 마음과 가장 가까운 것을 하나 골라 주세요.</p>'
     + '<div class="emotion-grid">';
   EMOTIONS.forEach(function(em){
-    html += '<button type="button" class="emotion-btn'+(draft.emotion===em.name?" selected":"")+'" data-emotion="'+em.name+'" aria-label="'+em.name+' 선택">'
-          + '<span class="emo">'+em.emoji+'</span><span>'+em.name+'</span></button>';
+    var th = emTheme(em.name);
+    html += '<button type="button" class="emotion-btn'+(draft.emotion===em.name?" selected":"")+'" data-emotion="'+em.name+'" style="--em-bg:'+th.bg+';--em-bd:'+th.bd+';--em-deep:'+th.deep+';--em-ink:'+th.ink+';--em-ring:'+th.ring+';" aria-label="'+em.name+' 선택">'
+          + '<span class="emo" aria-hidden="true">'+em.emoji+'</span><span class="em-name">'+em.name+'</span></button>';
   });
   html += "</div>";
   app.innerHTML = html;
@@ -966,10 +1114,9 @@ function recordText(r){
 }
 var previewTextMode = null; /* "seed" | "line" */
 var previewSeq = 0;
-var shareCanvasCache = null;
-var shareFileCache = { sig:null, file:null };
+var postcardCache = { sig:null, canvas:null, blob:null, file:null };
 var textSizeMode = settings.textSize || "large";   /* normal | large | xlarge */
-var textFontMode = settings.textFont || "gothic";  /* gothic | hand | brush | display */
+var textFontMode = settings.textFont || "hand";    /* gothic | hand | brush | display */
 var TEXT_SIZES = [
   { id:"normal", label:"보통" },
   { id:"large",  label:"크게" },
@@ -1001,10 +1148,10 @@ function fontSpecOf(id){
   return TEXT_FONTS[0];
 }
 /* an older saved choice (e.g. 명조) no longer exists: fall back to 고딕 */
-if (fontSpecOf(textFontMode).id !== textFontMode) textFontMode = "gothic";
+if (fontSpecOf(textFontMode).id !== textFontMode) textFontMode = "hand";
 function defaultTextMode(r){ return r.seed ? "seed" : "line"; }
 function shareSig(r, mode){
-  return [mode, textSizeMode, textFontMode, r.line||"", r.seed||"", r.emotion||"", r.date||"",
+  return [postcardStyle, mode, textSizeMode, textFontMode, r.line||"", r.seed||"", r.emotion||"", r.date||"",
           r.photo ? r.photo.length + ":" + r.photo.slice(0,64) : ""].join("|");
 }
 function choiceGroupHTML(attr, items, current, ariaLabel, withSub){
@@ -1027,36 +1174,53 @@ function choiceGroupHTML(attr, items, current, ariaLabel, withSub){
   });
   return html + '</div>';
 }
+function postcardStylesHTML(current){
+  var html = '<div class="postcard-styles" role="group" aria-label="엽서 모양 고르기">';
+  POSTCARD_STYLES.forEach(function(st){
+    var on = current === st.id;
+    html += '<button type="button" class="ps-tab'+(on ? " selected" : "")+'" data-ps-style="'+st.id+'" aria-pressed="'+on+'" aria-label="'+st.name+' — '+st.desc+'">'
+          + st.thumb
+          + '<span class="ps-text"><span class="ps-check">'+(on ? "✓ 고른 엽서" : "")+'</span>'
+          + '<span class="ps-name">'+st.name+'</span>'
+          + '<span class="ps-desc">'+st.desc+'</span></span></button>';
+  });
+  return html + '</div>';
+}
 function sendBoxHTML(r){
   var mode = previewTextMode || defaultTextMode(r);
   var hasBoth = !!(r.seed && r.line && r.seed !== r.line);
-  var html = '<section class="card send-box"><h2>디카시 보내기</h2>'
-       + '<p>카카오톡으로 보내기를 누르고, 카카오톡에서 나에게 보내기를 골라 주세요.</p>'
-       + '<label class="field-label" for="editLineInput">한 줄 문장 (눌러서 고칠 수 있어요)</label>'
-       + '<textarea id="editLineInput" class="short">'+esc(r.line)+'</textarea>'
-       + '<label class="field-label" for="editSeedInput">디카시 문장 (눌러서 고칠 수 있어요)</label>'
-       + '<textarea id="editSeedInput" class="short">'+esc(r.seed)+'</textarea>';
+  var html = '<section class="card send-box"><h2>💌 예쁜 엽서로 담아 보내기</h2>'
+       + '<p>마음에 드는 엽서 모양을 골라 보세요. 누르면 미리보기가 바로 바뀌어요.</p>'
+       + postcardStylesHTML(postcardStyle)
+       + '<div class="preview-wrap">'
+       + '<img id="photoCardPreview" alt="엽서 미리보기">'
+       + '<p class="preview-note" id="previewNote">엽서를 만들고 있어요…</p>'
+       + '</div>';
   if (hasBoth){
-    html += '<div class="text-choice" role="group" aria-label="사진에 새길 글 고르기">'
+    html += '<p class="choice-label">엽서에 새길 글</p>'
+          + '<div class="text-choice" role="group" aria-label="엽서에 새길 글 고르기">'
           + '<button type="button" data-text-mode="seed" class="'+(mode==="seed"?"selected":"")+'" aria-pressed="'+(mode==="seed")+'">🌱 디카시 새기기</button>'
           + '<button type="button" data-text-mode="line" class="'+(mode==="line"?"selected":"")+'" aria-pressed="'+(mode==="line")+'">✍️ 한 줄 문장 새기기</button>'
           + '</div>';
   }
-  html += '<div class="preview-wrap">'
-       + '<img id="photoCardPreview" alt="글이 새겨진 완성 미리보기">'
-       + '<p class="preview-note" id="previewNote">미리보기를 만들고 있어요…</p>'
-       + '</div>'
-       + '<p class="choice-label">글씨 크기</p>'
-       + choiceGroupHTML("text-size", TEXT_SIZES, textSizeMode, "사진 글씨 크기 고르기", false)
+  html += '<p class="choice-label">글씨 크기</p>'
+       + choiceGroupHTML("text-size", TEXT_SIZES, textSizeMode, "엽서 글씨 크기 고르기", false)
        + '<p class="choice-label">글씨체</p>'
-       + choiceGroupHTML("text-font", TEXT_FONTS, textFontMode, "사진 글씨체 고르기", true)
+       + choiceGroupHTML("text-font", TEXT_FONTS, textFontMode, "엽서 글씨체 고르기", true)
        + '<div class="btn-row">'
        + '<button type="button" class="btn kakao" id="kakaoBtn">💬 카카오톡으로 보내기</button>'
+       + '<button type="button" class="btn accent" id="postcardSaveBtn">💌 엽서 이미지 저장</button>'
+       + '<button type="button" class="btn secondary" id="postcardShareBtn">📤 이미지로 바로 공유</button>'
        + '</div>'
-       + '<div class="btn-row two">'
-       + '<button type="button" class="btn secondary small" id="imageBtn">📷 사진에 글 새겨 저장하기</button>'
-       + '<button type="button" class="btn secondary small" id="copyBtn">📋 기록 글 복사하기</button>'
+       + '<div class="edit-box">'
+       + '<h3>✏️ 문장 고치기</h3>'
+       + '<p class="muted">잘못 적은 글자가 있으면 여기서 고쳐 주세요. 엽서와 기록에 함께 바뀌어요.</p>'
+       + '<label class="field-label" for="editLineInput">한 줄 문장</label>'
+       + '<textarea id="editLineInput" class="short">'+esc(r.line)+'</textarea>'
+       + '<label class="field-label" for="editSeedInput">디카시 씨앗 문장</label>'
+       + '<textarea id="editSeedInput" class="short">'+esc(r.seed)+'</textarea>'
        + '</div>'
+       + '<button type="button" class="btn secondary small copy-btn" id="copyBtn">📋 기록 글 복사하기</button>'
        + '<p class="share-status" id="shareStatus" aria-live="polite"></p>'
        + '</section>';
   return html;
@@ -1074,39 +1238,102 @@ function bindChoiceGroup(attr, apply){
     });
   }
 }
+function setShareStatus(msg){
+  var el = document.getElementById("shareStatus");
+  if (el) el.textContent = msg;
+}
+function postcardFileFromBlob(blob, r){
+  var name = "마음한줄-엽서-" + fmtDateShort(r.date).replace(/\./g,"") + ".png";
+  try { return new File([blob], name, { type:"image/png" }); }
+  catch(e){ return null; }
+}
+function savePostcardBlob(blob, canvas, r, quiet){
+  var name = "마음한줄-엽서-" + fmtDateShort(r.date).replace(/\./g,"") + ".png";
+  if (blob){
+    downloadBlob(blob, name);
+    if (!quiet) toast("예쁜 엽서를 저장했어요. 💌");
+    return true;
+  }
+  if (canvas) downloadCanvas(canvas, r, quiet);
+  else toast("이미지를 만들지 못했어요. 미리보기를 길게 눌러 저장해 주세요.");
+  return false;
+}
 function bindSendBox(getRecord, onEdit){
   var kakaoBtn = document.getElementById("kakaoBtn");
   if (!kakaoBtn) return;
   var r0 = getRecord();
   if (!previewTextMode) previewTextMode = defaultTextMode(r0);
   var refreshTimer = null;
+  postcardCache = { sig:null, canvas:null, blob:null, file:null };
 
   function refreshPreview(){
     var r = getRecord();
     var mode = previewTextMode || defaultTextMode(r);
     var sig = shareSig(r, mode);
     var seq = ++previewSeq;
-    buildShareCanvas(r, mode, function(canvas){
+    buildPostcardCanvas(r, mode, postcardStyle, function(canvas){
       if (seq !== previewSeq) return; /* a newer preview is already on its way */
-      shareCanvasCache = canvas;
+      postcardCache.canvas = canvas;
+      postcardCache.sig = sig;
+      postcardCache.blob = null;
+      postcardCache.file = null;
       var img = document.getElementById("photoCardPreview");
       var note = document.getElementById("previewNote");
       if (img){
-        img.src = canvas.toDataURL("image/jpeg", 0.92);
-        if (note) note.textContent = "이 모습 그대로 보내져요. 미리보기 사진을 길게 눌러 저장하셔도 돼요.";
+        img.src = canvas.toDataURL("image/jpeg", 0.9);
+        if (note) note.textContent = "이 모습 그대로 저장되고 보내져요. 실제 저장 크기는 1080×1350 고화질 PNG예요.";
       }
       /* Prepare the share file ahead of the tap, so the share sheet can
-         open immediately when the big button is pressed. */
+         open right away when a button is pressed. */
       canvas.toBlob(function(blob){
-        if (!blob) return;
-        var file = blobToFile(blob, r);
-        if (file) shareFileCache = { sig:sig, file:file };
-      }, "image/jpeg", 0.92);
+        if (seq !== previewSeq || !blob) return;
+        postcardCache.blob = blob;
+        postcardCache.file = postcardFileFromBlob(blob, r);
+      }, "image/png");
     });
   }
   function scheduleRefresh(){
     clearTimeout(refreshTimer);
-    refreshTimer = setTimeout(refreshPreview, 450);
+    refreshTimer = setTimeout(refreshPreview, 420);
+  }
+  function withCurrentPostcard(cb){
+    var r = getRecord();
+    var mode = previewTextMode || defaultTextMode(r);
+    var sig = shareSig(r, mode);
+    if (postcardCache.canvas && postcardCache.sig === sig && postcardCache.blob){
+      cb(r, postcardCache.canvas, postcardCache.blob, postcardCache.file || postcardFileFromBlob(postcardCache.blob, r));
+      return;
+    }
+    buildPostcardCanvas(r, mode, postcardStyle, function(canvas){
+      postcardCache.canvas = canvas;
+      postcardCache.sig = sig;
+      canvas.toBlob(function(blob){
+        postcardCache.blob = blob;
+        postcardCache.file = blob ? postcardFileFromBlob(blob, r) : null;
+        cb(r, canvas, blob, postcardCache.file);
+      }, "image/png");
+    });
+  }
+  /* style tabs */
+  var styleTabs = document.querySelectorAll("[data-ps-style]");
+  for (var s=0;s<styleTabs.length;s++){
+    styleTabs[s].addEventListener("click", function(){
+      var next = this.getAttribute("data-ps-style");
+      if (next === postcardStyle) return;
+      postcardStyle = next;
+      settings.postcardStyle = postcardStyle;
+      saveJSON(SETTING_KEY, settings);
+      for (var j=0;j<styleTabs.length;j++){
+        var on = styleTabs[j] === this;
+        styleTabs[j].classList.toggle("selected", on);
+        styleTabs[j].setAttribute("aria-pressed", on);
+        var chk = styleTabs[j].querySelector(".ps-check");
+        if (chk) chk.textContent = on ? "✓ 고른 엽서" : "";
+      }
+      toast(postcardStyleName(postcardStyle) + "(으)로 바꿨어요.");
+      setShareStatus("");
+      refreshPreview();
+    });
   }
 
   /* Fixing a typo here updates the record card above, the preview image,
@@ -1144,35 +1371,38 @@ function bindSendBox(getRecord, onEdit){
   document.getElementById("copyBtn").addEventListener("click", function(){
     copyText(recordText(getRecord()));
   });
-  document.getElementById("imageBtn").addEventListener("click", function(){
-    var r = getRecord();
-    buildShareCanvas(r, previewTextMode || defaultTextMode(r), function(canvas){
-      shareCanvasCache = canvas;
-      downloadCanvas(canvas, r);
+  document.getElementById("postcardSaveBtn").addEventListener("click", function(){
+    setShareStatus("");
+    withCurrentPostcard(function(r, canvas, blob){
+      savePostcardBlob(blob, canvas, r);
+      setShareStatus("엽서를 저장했어요. 사진첩이나 다운로드 폴더에서 확인해 주세요.");
+    });
+  });
+  document.getElementById("postcardShareBtn").addEventListener("click", function(){
+    setShareStatus("");
+    withCurrentPostcard(function(r, canvas, blob, file){
+      var canShareFiles = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files:[file] }));
+      if (canShareFiles){
+        navigator.share({ files:[file], title:"오늘, 내 마음 한 줄" }).catch(function(err){
+          if (err && err.name === "AbortError") return;
+          savePostcardBlob(blob, canvas, r);
+          setShareStatus("바로 공유가 어려워 엽서를 저장했어요. 사진첩에서 카카오톡으로 보내 주세요.");
+        });
+      } else {
+        savePostcardBlob(blob, canvas, r);
+        setShareStatus("이 기기에서는 바로 공유가 어려워 엽서를 저장했어요. 사진첩에서 카카오톡으로 보내 주세요.");
+      }
     });
   });
   kakaoBtn.addEventListener("click", function(){
-    var r = getRecord();
-    var mode = previewTextMode || defaultTextMode(r);
-    var sig = shareSig(r, mode);
-    if (shareFileCache.file && shareFileCache.sig === sig){
-      sendShareFile(shareFileCache.file, shareCanvasCache, r);
-      return;
-    }
-    buildShareCanvas(r, mode, function(canvas){
-      shareCanvasCache = canvas;
-      canvas.toBlob(function(blob){
-        var file = blob ? blobToFile(blob, r) : null;
-        if (file){
-          shareFileCache = { sig:sig, file:file };
-          sendShareFile(file, canvas, r);
-        } else {
-          fallbackSend(canvas, null, r);
-        }
-      }, "image/jpeg", 0.92);
+    setShareStatus("");
+    withCurrentPostcard(function(r, canvas, blob, file){
+      if (file) sendShareFile(file, canvas, r);
+      else fallbackSend(canvas, blob, r);
     });
   });
 }
+
 function updateRecordCardText(field, value){
   if (field === "line"){
     var el = document.getElementById("rcLineText");
@@ -1183,11 +1413,6 @@ function updateRecordCardText(field, value){
     if (txt) txt.textContent = value;
     if (box) box.style.display = value.trim() ? "" : "none";
   }
-}
-function blobToFile(blob, r){
-  var name = "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".jpg";
-  try { return new File([blob], name, { type:"image/jpeg" }); }
-  catch(e){ return null; }
 }
 function sendShareFile(file, canvas, r){
   var canShareFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files:[file] }));
@@ -1203,15 +1428,14 @@ function sendShareFile(file, canvas, r){
   }
 }
 function fallbackSend(canvas, blob, r){
-  var msg = "이미지를 저장했어요. 카카오톡에서 사진을 골라 보내 주세요.";
+  var msg = "엽서를 저장했어요. 카카오톡에서 사진을 골라 보내 주세요.";
   if (blob){
-    downloadBlob(blob, "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".jpg");
+    downloadBlob(blob, "마음한줄-엽서-" + fmtDateShort(r.date).replace(/\./g,"") + ".png");
   } else if (canvas){
     downloadCanvas(canvas, r, true);
   }
   copyText(recordText(r), msg);
-  var status = document.getElementById("shareStatus");
-  if (status) status.textContent = msg + " 기록 글도 복사해 두었어요.";
+  setShareStatus(msg + " 기록 글도 복사해 두었어요.");
 }
 function downloadBlob(blob, filename){
   var url = URL.createObjectURL(blob);
@@ -1225,9 +1449,9 @@ function downloadBlob(blob, filename){
 }
 function downloadCanvas(canvas, r, quiet){
   canvas.toBlob(function(blob){
-    if (!blob){ toast("이미지를 만들지 못했어요. 미리보기 사진을 길게 눌러 저장해 주세요."); return; }
-    downloadBlob(blob, "디카시-" + fmtDateShort(r.date).replace(/\./g,"") + ".png");
-    if (!quiet) toast("사진에 글을 새겨 저장했어요. 사진첩이나 다운로드 폴더에서 확인해 주세요.");
+    if (!blob){ toast("이미지를 만들지 못했어요. 미리보기를 길게 눌러 저장해 주세요."); return; }
+    downloadBlob(blob, "마음한줄-엽서-" + fmtDateShort(r.date).replace(/\./g,"") + ".png");
+    if (!quiet) toast("예쁜 엽서를 저장했어요. 💌");
   }, "image/png");
 }
 function copyText(text, okMsg){
@@ -1412,7 +1636,7 @@ function renderMonth(app){
     EMOTIONS.forEach(function(em){
       var c = counts[em.name];
       html += '<div class="bar-row"><span>'+em.emoji+" "+em.name+'</span>'
-            + '<span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.round(c/max*100)+'%;background:'+em.color+';"></span></span>'
+            + '<span class="bar-track"><span class="bar-fill" style="display:block;width:'+Math.round(c/max*100)+'%;background:'+emTheme(em.name).deep+';"></span></span>'
             + '<span class="bar-count">'+c+'회</span></div>';
     });
     html += "</section>";
@@ -1426,7 +1650,7 @@ function renderMonth(app){
   if (es) es.addEventListener("click", function(){ go("photo"); });
 }
 
-/* ================= card image ================= */
+/* ================= card image (postcard studio) ================= */
 function wrapText(ctx, text, maxWidth){
   var lines = [];
   String(text).split("\n").forEach(function(paragraph){
@@ -1458,9 +1682,9 @@ function canvasFont(size){
 }
 function textSizePreset(){
   var presets = {
-    normal:{ seed:66,  line:60, card:62, min:34 },
-    large: { seed:86,  line:78, card:80, min:40 },
-    xlarge:{ seed:106, line:96, card:98, min:46 }
+    normal:{ seed:58,  line:54, card:56, min:32 },
+    large: { seed:72,  line:68, card:70, min:38 },
+    xlarge:{ seed:88,  line:84, card:86, min:44 }
   };
   var p = presets[textSizeMode] || presets.large;
   /* 손글씨·필기체 look smaller at the same size, so scale them up */
@@ -1486,162 +1710,488 @@ function mainTextOf(r, mode){
   var t = (mode === "line" ? (r.line || r.seed) : (r.seed || r.line)) || r.memo || "";
   return String(t).replace(/\s*\/\s*/g, "\n").trim();
 }
-/* Canvas only uses a web font once it has loaded, so wait for the chosen
-   font before drawing. Korean web fonts are split into glyph subsets, so
-   load with the actual text that will be drawn — loading with a sample
-   phrase would leave other syllables in the device font. If it cannot
-   load (offline, slow network), draw anyway after a short wait and the
-   device font takes over. */
-function ensureFontLoaded(text, done){
-  var spec = fontSpecOf(textFontMode);
-  if (!document.fonts || !document.fonts.load || !spec.family){ done(); return; }
-  var finished = false;
-  function finish(){ if (!finished){ finished = true; done(); } }
-  var timer = setTimeout(finish, 2500);
-  try {
-    document.fonts.load(spec.weight + ' 80px "' + spec.family + '"',
-                        text || "오늘 내 마음 한 줄")
-      .then(function(){ clearTimeout(timer); finish(); },
-            function(){ clearTimeout(timer); finish(); });
-  } catch(e){ clearTimeout(timer); finish(); }
-}
-function buildShareCanvas(r, mode, done){
-  var drawnText = [mainTextOf(r, mode), r.line || "", r.seed || "",
-                   fmtDate(r.date), r.emotion || "",
-                   "공감인문학연구소 김숙남 강사"].join(" ");
-  ensureFontLoaded(drawnText, function(){
-    if (r.photo){
-      var img = new Image();
-      img.onload = function(){ done(drawPhotoCard(r, mode, img)); };
-      img.onerror = function(){ done(drawBackgroundCard(r, mode)); };
-      img.src = r.photo;
-    } else {
-      done(drawBackgroundCard(r, mode));
-    }
-  });
-}
-function drawPhotoCard(r, mode, img){
-  var W = 1080;
-  var H = Math.round(W * img.height / img.width);
-  H = Math.max(900, Math.min(1440, H));
-  var canvas = document.createElement("canvas");
-  canvas.width = W; canvas.height = H;
-  var ctx = canvas.getContext("2d");
-  var em = emotionOf(r.emotion);
 
-  /* photo fills the whole image (cover crop, centred) */
-  var scale = Math.max(W/img.width, H/img.height);
-  var dw = img.width*scale, dh = img.height*scale;
-  ctx.drawImage(img, (W-dw)/2, (H-dh)/2, dw, dh);
+/* ---------- postcard styles ---------- */
+var POSTCARD_STYLES = [
+  { id:"polaroid", name:"클래식 폴라로이드", desc:"하얀 테두리 액자에 손글씨처럼",
+    thumb:'<svg class="ps-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="7" fill="#efe4d2"/><rect x="8" y="6" width="40" height="58" rx="3" fill="#fffdf8" stroke="#e0d2b8"/><rect x="12" y="10" width="32" height="32" rx="2" fill="#f3d9b0"/><circle cx="34" cy="20" r="5" fill="#fbf0d8"/><path d="M12 38c6-8 10-3 16-8s10 2 16-4v16H12z" fill="#d9b98a"/><path d="M19 52h18" stroke="#8a5a3c" stroke-width="3" stroke-linecap="round"/><rect x="22" y="3" width="12" height="5" rx="1" fill="#d9a06a" opacity=".75"/></svg>' },
+  { id:"hanji",    name:"한지 시화 엽서", desc:"한지 위에 시 한 편처럼",
+    thumb:'<svg class="ps-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="7" fill="#f8f1e2"/><rect x="4" y="4" width="48" height="62" rx="2" fill="none" stroke="#c2a67c" stroke-width="1.2"/><rect x="11" y="11" width="34" height="24" rx="1.5" fill="#fffdf8" stroke="#e0d2b8"/><rect x="13.5" y="13.5" width="29" height="19" fill="#cfe0c4"/><path d="M13.5 30c5-5 9-1 14-5s10 1 15-3v10.5h-29z" fill="#9dbd8c"/><path d="M17 44h22M20 50h16M23 56h10" stroke="#6e6257" stroke-width="2" stroke-linecap="round"/><rect x="40" y="8" width="8" height="8" rx="1.5" fill="#c2694b"/></svg>' },
+  { id:"frame",    name:"따뜻한 액자 엽서", desc:"나무 액자에 차분하게",
+    thumb:'<svg class="ps-thumb" viewBox="0 0 56 70" aria-hidden="true"><rect width="56" height="70" rx="7" fill="#efe2cf"/><rect x="5" y="5" width="46" height="60" rx="3" fill="#8a5a36"/><rect x="9.5" y="9.5" width="37" height="51" rx="1" fill="#fdf8ee"/><rect x="13" y="13" width="30" height="21" rx="1.5" fill="#e2c9a4"/><circle cx="34" cy="20" r="4" fill="#fff6e2"/><path d="M13 34c5-5 9-1 14-5s9 1 16-4v9H13z" fill="#c9a878"/><path d="M18 41h20M20 47h16M23 53h10" stroke="#6e6257" stroke-width="2" stroke-linecap="round"/></svg>' }
+];
+var postcardStyle = "polaroid";
+(function(){
+  for (var i=0;i<POSTCARD_STYLES.length;i++) if (POSTCARD_STYLES[i].id === settings.postcardStyle) postcardStyle = settings.postcardStyle;
+})();
+function postcardStyleName(id){
+  for (var i=0;i<POSTCARD_STYLES.length;i++) if (POSTCARD_STYLES[i].id === id) return POSTCARD_STYLES[i].name;
+  return POSTCARD_STYLES[0].name;
+}
 
-  var text = mainTextOf(r, mode);
-  var preset = textSizePreset();
-  var fitted = fitText(ctx, text, W-150, mode==="seed" ? preset.seed : preset.line,
-                       preset.min, textSizeMode==="xlarge" ? 5 : 4);
-  var metaH = 44, creditH = 40;
-  function bandHeight(f){ return 52 + f.lines.length*f.lineHeight + 30 + metaH + creditH + 44; }
-  var bandH = bandHeight(fitted);
-  /* Big letters are welcome, but the band must stay inside the photo:
-     shrink step by step (wrapping onto more lines) until it fits. */
-  var guard = 0;
-  while (bandH > H*0.68 && fitted.size > 30 && guard < 8){
-    fitted = fitText(ctx, text, W-150, fitted.size - 8, 28, fitted.lines.length + 2);
-    bandH = bandHeight(fitted);
-    guard++;
+/* ---------- small canvas helpers ---------- */
+function hexToRgb(hex){
+  var h = String(hex || "").replace("#","");
+  if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  var n = parseInt(h, 16);
+  if (isNaN(n)) return { r:46, g:39, b:32 };
+  return { r:(n>>16)&255, g:(n>>8)&255, b:n&255 };
+}
+function rgba(hex, a){
+  var c = hexToRgb(hex);
+  return "rgba(" + c.r + "," + c.g + "," + c.b + "," + a + ")";
+}
+function seededRandom(seed){
+  var s = (seed >>> 0) || 1;
+  return function(){
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+function pRoundRect(ctx, x, y, w, h, r){
+  r = Math.max(0, Math.min(r || 0, w/2, h/2));
+  ctx.beginPath();
+  if (ctx.roundRect){ ctx.roundRect(x, y, w, h, r); return; }
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y); ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r); ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h); ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r); ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+function pClipRR(ctx, x, y, w, h, r, fn){
+  ctx.save();
+  pRoundRect(ctx, x, y, w, h, r);
+  ctx.clip();
+  fn();
+  ctx.restore();
+}
+function drawImageCover(ctx, img, x, y, w, h){
+  var iw = img.naturalWidth || img.width || 1;
+  var ih = img.naturalHeight || img.height || 1;
+  var s = Math.max(w/iw, h/ih);
+  var dw = iw*s, dh = ih*s;
+  ctx.drawImage(img, x + (w-dw)/2, y + (h-dh)/2, dw, dh);
+}
+function drawGrain(ctx, x, y, w, h, seed, strength){
+  var rnd = seededRandom(seed || 7);
+  var k = strength || 1;
+  ctx.save();
+  var n = Math.min(2600, Math.round(w*h/820));
+  for (var i=0;i<n;i++){
+    var px = x + rnd()*w, py = y + rnd()*h, s = 0.8 + rnd()*1.8;
+    ctx.fillStyle = "rgba(110,80,45," + ((0.02 + rnd()*0.04)*k).toFixed(3) + ")";
+    ctx.fillRect(px, py, s, s*0.8);
   }
-  var bandY = H - bandH;
-
-  /* soft fade into the translucent dark band */
-  var grad = ctx.createLinearGradient(0, bandY-150, 0, bandY+40);
-  grad.addColorStop(0, "rgba(16,26,20,0)");
-  grad.addColorStop(1, "rgba(16,26,20,0.66)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, bandY-150, W, 190);
-  ctx.fillStyle = "rgba(16,26,20,0.66)";
-  ctx.fillRect(0, bandY+40, W, H-bandY-40);
-
-  ctx.textAlign = "center";
-  ctx.shadowColor = "rgba(0,0,0,0.45)";
-  ctx.shadowBlur = 10;
-  ctx.shadowOffsetY = 2;
-  ctx.fillStyle = "#ffffff";
-  ctx.font = canvasFont(fitted.size);
-  var y = bandY + 52 + fitted.size;
-  fitted.lines.forEach(function(line){
-    ctx.fillText(line, W/2, y);
-    y += fitted.lineHeight;
-  });
-  y += 18;
-  ctx.shadowBlur = 6;
-  ctx.fillStyle = "rgba(255,255,255,0.94)";
-  ctx.font = "36px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-  ctx.fillText(fmtDateShort(r.date) + "  ·  " + em.emoji + " " + r.emotion, W/2, y);
-  y += creditH;
-  ctx.fillStyle = "rgba(255,255,255,0.82)";
-  ctx.font = "31px 'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
-  ctx.fillText("공감인문학연구소 김숙남 강사", W/2, y);
-  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-  return canvas;
+  var f = Math.min(520, Math.round(w*h/5200));
+  for (var j=0;j<f;j++){
+    var fx = x + rnd()*w, fy = y + rnd()*h, len = 10 + rnd()*32, ang = (rnd()-0.5)*0.5;
+    ctx.strokeStyle = "rgba(130,100,60," + ((0.025 + rnd()*0.04)*k).toFixed(3) + ")";
+    ctx.lineWidth = 0.8 + rnd()*0.8;
+    ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(ang)*len, fy + Math.sin(ang)*len); ctx.stroke();
+  }
+  ctx.restore();
 }
-function drawBackgroundCard(r, mode){
+function fillTracked(ctx, text, cx, y, tracking){
+  var chars = Array.from(String(text));
+  var widths = chars.map(function(ch){ return ctx.measureText(ch).width; });
+  var total = 0;
+  widths.forEach(function(w, i){ total += w + (i < chars.length-1 ? tracking : 0); });
+  var x = cx - total/2;
+  var prevAlign = ctx.textAlign;
+  ctx.textAlign = "left";
+  chars.forEach(function(ch, i){ ctx.fillText(ch, x, y); x += widths[i] + tracking; });
+  ctx.textAlign = prevAlign;
+  return total;
+}
+function drawEmotionPill(ctx, cx, cy, em, fontSize){
+  var th = emTheme(em.name);
+  var label = em.emoji + "  " + em.name;
+  ctx.save();
+  ctx.font = "700 " + fontSize + "px 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif";
+  var tw = ctx.measureText(label).width;
+  var padX = Math.round(fontSize*0.78), h = Math.round(fontSize*1.95), w = Math.round(tw + padX*2);
+  pRoundRect(ctx, cx - w/2, cy - h/2, w, h, h/2);
+  ctx.fillStyle = "#fffdf7"; ctx.fill();
+  ctx.lineWidth = Math.max(2.5, fontSize*0.08); ctx.strokeStyle = th.deep; ctx.stroke();
+  ctx.fillStyle = th.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(label, cx, cy + fontSize*0.06);
+  ctx.restore();
+  return { w:w, h:h };
+}
+function drawSeal(ctx, x, y, size, text, rot, color){
+  var chars = Array.from(String(text));
+  ctx.save();
+  ctx.translate(x + size/2, y + size/2);
+  ctx.rotate(rot || 0);
+  pRoundRect(ctx, -size/2, -size/2, size, size, size*0.14);
+  ctx.fillStyle = color || "#c2694b"; ctx.fill();
+  ctx.strokeStyle = "rgba(255,246,234,.68)"; ctx.lineWidth = 2.5;
+  pRoundRect(ctx, -size/2+6, -size/2+6, size-12, size-12, size*0.09); ctx.stroke();
+  ctx.fillStyle = "#fff8ee"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = "700 " + Math.round(size*(chars.length > 1 ? 0.34 : 0.5)) + "px 'Gowun Batang','Noto Serif KR','Noto Serif CJK KR',serif";
+  if (chars.length > 1){
+    ctx.fillText(chars[0], 0, -size*0.17);
+    ctx.fillText(chars[1], 0, size*0.2);
+  } else {
+    ctx.fillText(chars[0], 0, size*0.03);
+  }
+  ctx.restore();
+}
+function drawSignature(ctx, cx, y, color, size, withCredit){
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = "700 " + size + "px 'Gaegu','Nanum Pen Script','Apple SD Gothic Neo',cursive";
+  ctx.fillStyle = color || "#8a5a3c";
+  ctx.fillText("오늘, 내 마음 한 줄", cx, y);
+  if (withCredit){
+    ctx.font = "500 " + Math.round(size*0.62) + "px 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic','Noto Sans CJK KR',sans-serif";
+    ctx.fillStyle = "rgba(110,98,87,.92)";
+    ctx.fillText("공감인문학연구소 김숙남 강사", cx, y + Math.round(size*1.06));
+  }
+  ctx.restore();
+}
+function drawFittedLines(ctx, fitted, cx, blockTop, lh){
+  ctx.save();
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = canvasFont(fitted.size);
+  var y = blockTop + (lh - fitted.size)/2 + fitted.size*0.80;
+  fitted.lines.forEach(function(line){ ctx.fillText(line, cx, y); y += lh; });
+  ctx.restore();
+}
+
+/* soft illustration in the emotion's colour — used when there is no photo */
+function drawEmotionScene(ctx, x, y, w, h, em, seed){
+  var th = emTheme(em.name); var ill = th.ill;
+  pClipRR(ctx, x, y, w, h, Math.min(w, h)*0.04, function(){
+    var g = ctx.createLinearGradient(0, y, 0, y + h);
+    g.addColorStop(0, ill.sky); g.addColorStop(0.58, ill.soft); g.addColorStop(1, ill.mid);
+    ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+
+    /* soft sun */
+    var sx = x + w*0.73, sy = y + h*0.28, sr = Math.min(w, h)*0.36;
+    var sg = ctx.createRadialGradient(sx, sy, sr*0.08, sx, sy, sr);
+    sg.addColorStop(0, rgba(ill.mid, 0.9)); sg.addColorStop(0.5, rgba(ill.mid, 0.36)); sg.addColorStop(1, rgba(ill.mid, 0));
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.6)"; ctx.beginPath(); ctx.arc(sx, sy, Math.min(w, h)*0.085, 0, Math.PI*2); ctx.fill();
+
+    /* layered hills */
+    function hill(base, amp, freq, phase, color){
+      ctx.fillStyle = color; ctx.beginPath();
+      ctx.moveTo(x, y + h); ctx.lineTo(x, base);
+      var steps = 26;
+      for (var i=0;i<=steps;i++){
+        var t = i/steps;
+        var px = x + w*t;
+        var py = base - Math.sin(t*Math.PI*freq + phase)*amp - Math.sin(t*Math.PI*freq*2.3 + phase*1.7)*amp*0.3;
+        ctx.lineTo(px, py);
+      }
+      ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
+    }
+    hill(y + h*0.78, h*0.05, 1.2, 0.4, rgba(ill.mid, 0.62));
+    hill(y + h*0.86, h*0.04, 1.6, 2.1, rgba(ill.deep, 0.36));
+    hill(y + h*0.94, h*0.025, 1.1, 4.0, rgba(ill.deep, 0.52));
+
+    /* a thin branch with leaves from the left */
+    ctx.strokeStyle = "rgba(90,66,50,.42)"; ctx.lineWidth = Math.max(2.2, w*0.005); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x + w*0.12, y + h*0.92); ctx.quadraticCurveTo(x + w*0.2, y + h*0.6, x + w*0.36, y + h*0.3); ctx.stroke();
+    var rnd = seededRandom(seed || 3);
+    var leaves = [[0.31,0.35,-0.65],[0.26,0.44,0.7],[0.22,0.54,-0.5],[0.18,0.66,0.62],[0.335,0.31,0.5]];
+    leaves.forEach(function(l){
+      var lx = x + w*l[0], ly = y + h*l[1], ang = l[2] + (rnd()-0.5)*0.3;
+      ctx.save(); ctx.translate(lx, ly); ctx.rotate(ang);
+      ctx.fillStyle = rgba(ill.deep, 0.55);
+      ctx.beginPath(); ctx.ellipse(0, 0, w*0.036, w*0.014, 0, 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+    });
+
+    /* distant birds */
+    ctx.strokeStyle = "rgba(74,63,53,.38)"; ctx.lineWidth = Math.max(2, w*0.004); ctx.lineCap = "round";
+    [[0.6,0.2],[0.66,0.16],[0.54,0.13]].forEach(function(b){
+      var bx = x + w*b[0], by = y + h*b[1], bs = w*0.018;
+      ctx.beginPath(); ctx.moveTo(bx-bs, by);
+      ctx.quadraticCurveTo(bx-bs*0.4, by-bs*0.7, bx, by);
+      ctx.quadraticCurveTo(bx+bs*0.4, by-bs*0.7, bx+bs, by);
+      ctx.stroke();
+    });
+
+    /* floating light dots */
+    for (var k=0;k<12;k++){
+      var dx = x + rnd()*w, dy = y + rnd()*h*0.72;
+      ctx.fillStyle = "rgba(255,255,255," + (0.3 + rnd()*0.35).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(dx, dy, Math.max(1.5, w*(0.003 + rnd()*0.004)), 0, Math.PI*2); ctx.fill();
+    }
+    drawGrain(ctx, x, y, w, h, (seed || 5) + 11, 0.75);
+  });
+}
+
+/* ---------- the three postcard designs (1080 × 1350) ---------- */
+function drawPolaroidPostcard(ctx, W, H, r, mode, em, img){
+  var th = emTheme(em.name); var ill = th.ill;
+  var bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#f7efe2"); bg.addColorStop(0.55, "#f0e5d2"); bg.addColorStop(1, "#eadbc3");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  var rg = ctx.createRadialGradient(W*0.14, H*0.05, 0, W*0.14, H*0.05, W*0.8);
+  rg.addColorStop(0, rgba(ill.mid, 0.38)); rg.addColorStop(1, rgba(ill.mid, 0));
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  drawGrain(ctx, 0, 0, W, H, 21, 1);
+
+  /* polaroid frame */
+  var fx = 90, fy = 70, fw = 900, fh = 1084;
+  ctx.save();
+  ctx.shadowColor = "rgba(70,45,20,.32)"; ctx.shadowBlur = 44; ctx.shadowOffsetY = 20;
+  pRoundRect(ctx, fx, fy, fw, fh, 14); ctx.fillStyle = "#fffdf8"; ctx.fill();
+  ctx.restore();
+  pRoundRect(ctx, fx+2, fy+2, fw-4, fh-4, 12);
+  ctx.strokeStyle = "rgba(140,110,70,.20)"; ctx.lineWidth = 2; ctx.stroke();
+
+  /* photo window */
+  var px = 128, py = 108, pw = 824, ph = 824;
+  ctx.save();
+  ctx.shadowColor = "rgba(60,40,20,.18)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5;
+  ctx.fillStyle = "#e9dcc6"; ctx.fillRect(px, py, pw, ph);
+  ctx.restore();
+  if (img){
+    pClipRR(ctx, px, py, pw, ph, 4, function(){ drawImageCover(ctx, img, px, py, pw, ph); });
+  } else {
+    drawEmotionScene(ctx, px, py, pw, ph, em, 17);
+  }
+  ctx.strokeStyle = "rgba(70,50,30,.16)"; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph);
+
+  /* caption inside the frame */
+  var text = mainTextOf(r, mode);
+  var spec = fontSpecOf(textFontMode);
+  var fitted = fitText(ctx, text, 780, Math.round(62*(spec.scale || 1)), 34, 2);
+  var lh = Math.round(fitted.size*(spec.lineHeight || 1.4));
+  var capTop = py + ph, capH = (fy + fh) - capTop; /* 932 .. 1154 */
+  if (fitted.lines.length * lh > capH - 18){
+    lh = Math.floor((capH - 18) / fitted.lines.length);
+  }
+  var blockH = fitted.lines.length * lh;
+  ctx.save();
+  ctx.fillStyle = "#33291f";
+  drawFittedLines(ctx, fitted, W/2, capTop + (capH - blockH)/2, lh);
+  ctx.restore();
+
+  /* washi tape across the top edge */
+  ctx.save();
+  ctx.translate(W/2, fy + 2); ctx.rotate(-0.045);
+  ctx.fillStyle = rgba(ill.deep, 0.5); ctx.fillRect(-118, -23, 236, 46);
+  ctx.fillStyle = "rgba(255,255,255,.24)"; ctx.fillRect(-118, -23, 236, 11);
+  ctx.restore();
+
+  /* below the frame */
+  drawEmotionPill(ctx, W/2, 1206, em, 34);
+  ctx.fillStyle = "#6e6257";
+  ctx.font = "500 30px 'Gowun Batang','Noto Serif KR','Noto Serif CJK KR',serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  fillTracked(ctx, fmtDate(r.date), W/2, 1270, 1.5);
+  drawSignature(ctx, W/2, 1316, "#8a5a3c", 32, false);
+}
+
+function drawHanjiPostcard(ctx, W, H, r, mode, em, img){
+  var th = emTheme(em.name); var ill = th.ill;
+  var g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#fbf6ea"); g.addColorStop(0.5, "#f7efdf"); g.addColorStop(1, "#f0e4cd");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  function wash(cx, cy, rad, color, a){
+    var rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    rg.addColorStop(0, rgba(color, a)); rg.addColorStop(1, rgba(color, 0));
+    ctx.fillStyle = rg; ctx.fillRect(cx-rad, cy-rad, rad*2, rad*2);
+  }
+  wash(W*0.12, H*0.15, 430, ill.mid, 0.32);
+  wash(W*0.92, H*0.8, 460, ill.deep, 0.2);
+  wash(W*0.52, H*0.46, 380, "#fffdf6", 0.6);
+  drawGrain(ctx, 0, 0, W, H, 33, 1.15);
+
+  /* thin double border, like a sheet of writing paper */
+  ctx.strokeStyle = "rgba(150,115,75,.55)"; ctx.lineWidth = 2.5; ctx.strokeRect(40, 40, W-80, H-80);
+  ctx.strokeStyle = "rgba(150,115,75,.32)"; ctx.lineWidth = 1.5; ctx.strokeRect(54, 54, W-108, H-108);
+
+  /* top: emotion tag + seal stamp */
+  drawEmotionPill(ctx, W/2, 114, em, 32);
+  drawSeal(ctx, 916, 74, 84, "마음", -0.07, th.deep);
+
+  /* photo in a paper mat */
+  var mx = 176, my = 174, mw = 728, mh = 498;
+  ctx.save();
+  ctx.shadowColor = "rgba(80,55,25,.24)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+  pRoundRect(ctx, mx, my, mw, mh, 6); ctx.fillStyle = "#fffdf8"; ctx.fill();
+  ctx.restore();
+  var px = mx + 12, py = my + 12, pw = mw - 24, ph = mh - 24;
+  if (img){
+    pClipRR(ctx, px, py, pw, ph, 3, function(){ drawImageCover(ctx, img, px, py, pw, ph); });
+  } else {
+    drawEmotionScene(ctx, px, py, pw, ph, em, 23);
+  }
+  ctx.strokeStyle = "rgba(90,66,40,.18)"; ctx.lineWidth = 1.5; ctx.strokeRect(px, py, pw, ph);
+
+  /* short brush rule above the poem */
+  ctx.strokeStyle = rgba(th.deep, 0.6); ctx.lineWidth = 5; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(W/2 - 42, 700); ctx.lineTo(W/2 + 42, 700); ctx.stroke();
+
+  /* poem */
+  var text = mainTextOf(r, mode);
+  var spec = fontSpecOf(textFontMode);
+  var fitted = fitText(ctx, text, 800, Math.round(76*(spec.scale || 1)), 38, 4);
+  var lh = Math.round(fitted.size*(spec.lineHeight || 1.45));
+  var zoneTop = 724, zoneH = 394; /* 724 .. 1118 */
+  if (fitted.lines.length * lh > zoneH) lh = Math.floor(zoneH / fitted.lines.length);
+  var blockH = fitted.lines.length * lh;
+  ctx.fillStyle = "#33291f";
+  drawFittedLines(ctx, fitted, W/2, zoneTop + (zoneH - blockH)/2, lh);
+
+  /* date with short rules on either side */
+  ctx.fillStyle = "#6e6257";
+  ctx.font = "500 30px 'Gowun Batang','Noto Serif KR','Noto Serif CJK KR',serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.fillText(fmtDate(r.date), W/2, 1172);
+  var dw = ctx.measureText(fmtDate(r.date)).width;
+  ctx.strokeStyle = "rgba(150,115,75,.5)"; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(W/2 - dw/2 - 40, 1162); ctx.lineTo(W/2 - dw/2 - 130, 1162);
+  ctx.moveTo(W/2 + dw/2 + 40, 1162); ctx.lineTo(W/2 + dw/2 + 130, 1162);
+  ctx.stroke();
+
+  /* signature + small credit */
+  drawSignature(ctx, W/2, 1238, "#7c5138", 36, true);
+}
+
+function drawFramePostcard(ctx, W, H, r, mode, em, img){
+  var th = emTheme(em.name); var ill = th.ill;
+  var g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#f4ebdb"); g.addColorStop(0.55, "#eee1cd"); g.addColorStop(1, "#e6d5bc");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var rg = ctx.createRadialGradient(W*0.85, H*0.08, 0, W*0.85, H*0.08, 520);
+  rg.addColorStop(0, rgba(ill.mid, 0.36)); rg.addColorStop(1, rgba(ill.mid, 0));
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  drawGrain(ctx, 0, 0, W, H, 41, 1);
+
+  /* wooden frame */
+  var ox = 60, oy = 52, ow = 960, oh = 1246; /* bottom 1298 */
+  ctx.save();
+  ctx.shadowColor = "rgba(60,35,15,.36)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+  pRoundRect(ctx, ox, oy, ow, oh, 14); ctx.fillStyle = "#7a5232"; ctx.fill();
+  ctx.restore();
+  var wg = ctx.createLinearGradient(ox, oy, ox + ow, oy + oh);
+  wg.addColorStop(0, "#9a6b43"); wg.addColorStop(0.35, "#7b5232");
+  wg.addColorStop(0.7, "#8d5f3b"); wg.addColorStop(1, "#6b4529");
+  pRoundRect(ctx, ox, oy, ow, oh, 14); ctx.fillStyle = wg; ctx.fill();
+  var rnd = seededRandom(77);
+  ctx.save();
+  pRoundRect(ctx, ox, oy, ow, oh, 14); ctx.clip();
+  for (var i=0;i<26;i++){
+    ctx.strokeStyle = "rgba(50,28,12," + (0.06 + rnd()*0.08).toFixed(3) + ")";
+    ctx.lineWidth = 1 + rnd()*1.4;
+    var yy = oy + rnd()*oh;
+    ctx.beginPath(); ctx.moveTo(ox, yy);
+    ctx.bezierCurveTo(ox + ow*0.3, yy + (rnd()-0.5)*14, ox + ow*0.7, yy + (rnd()-0.5)*14, ox + ow, yy + (rnd()-0.5)*8);
+    ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,220,180,.35)"; ctx.lineWidth = 3;
+  pRoundRect(ctx, ox+10, oy+10, ow-20, oh-20, 8); ctx.stroke();
+  ctx.strokeStyle = "rgba(40,22,10,.45)"; ctx.lineWidth = 2;
+  pRoundRect(ctx, ox+34, oy+34, ow-68, oh-68, 4); ctx.stroke();
+
+  /* cream mat */
+  var mx = 104, my = 96, mw = 872, mh = 1158; /* 96 .. 1254 */
+  ctx.fillStyle = "#fdf8ee"; ctx.fillRect(mx, my, mw, mh);
+  ctx.strokeStyle = "rgba(150,115,75,.45)"; ctx.lineWidth = 2; ctx.strokeRect(mx+14, my+14, mw-28, mh-28);
+
+  /* photo */
+  var px = 152, py = 148, pw = 776, ph = 540;
+  ctx.save();
+  ctx.shadowColor = "rgba(70,45,20,.25)"; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8;
+  ctx.fillStyle = "#e9dcc6"; ctx.fillRect(px, py, pw, ph);
+  ctx.restore();
+  if (img){
+    pClipRR(ctx, px, py, pw, ph, 5, function(){ drawImageCover(ctx, img, px, py, pw, ph); });
+  } else {
+    drawEmotionScene(ctx, px, py, pw, ph, em, 29);
+  }
+  ctx.strokeStyle = "rgba(70,50,30,.2)"; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph);
+
+  /* ornamental rule */
+  var ry = 720;
+  ctx.strokeStyle = "rgba(170,135,90,.55)"; ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(px + 70, ry); ctx.lineTo(W/2 - 26, ry);
+  ctx.moveTo(W/2 + 26, ry); ctx.lineTo(px + pw - 70, ry);
+  ctx.stroke();
+  ctx.fillStyle = rgba(th.deep, 0.82);
+  ctx.beginPath(); ctx.moveTo(W/2, ry-9); ctx.lineTo(W/2+9, ry); ctx.lineTo(W/2, ry+9); ctx.lineTo(W/2-9, ry); ctx.closePath(); ctx.fill();
+
+  /* emotion tag */
+  drawEmotionPill(ctx, W/2, 776, em, 32);
+
+  /* text */
+  var text = mainTextOf(r, mode);
+  var spec = fontSpecOf(textFontMode);
+  var fitted = fitText(ctx, text, 760, Math.round(64*(spec.scale || 1)), 34, 3);
+  var lh = Math.round(fitted.size*(spec.lineHeight || 1.45));
+  var zoneTop = 826, zoneH = 272; /* 826 .. 1098 */
+  if (fitted.lines.length * lh > zoneH) lh = Math.floor(zoneH / fitted.lines.length);
+  var blockH = fitted.lines.length * lh;
+  ctx.fillStyle = "#33291f";
+  drawFittedLines(ctx, fitted, W/2, zoneTop + (zoneH - blockH)/2, lh);
+
+  /* date */
+  ctx.fillStyle = "#6e6257";
+  ctx.font = "500 30px 'Gowun Batang','Noto Serif KR','Noto Serif CJK KR',serif";
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  fillTracked(ctx, fmtDate(r.date), W/2, 1138, 1.2);
+
+  /* signature + small credit (inside the mat, above its inner rule at 1240) */
+  drawSignature(ctx, W/2, 1188, "#7c5138", 36, true);
+}
+
+function drawPostcard(r, mode, styleId, img){
   var W = 1080, H = 1350;
   var canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   var ctx = canvas.getContext("2d");
   var em = emotionOf(r.emotion);
-
-  var grad = ctx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, "#dcebe0");
-  grad.addColorStop(0.55, "#eef3ec");
-  grad.addColorStop(1, "#f7ead9");
-  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
-  ctx.fillStyle = "#2e6b4f"; ctx.fillRect(0,0,W,150);
-  ctx.fillStyle = "#ffffff";
-  ctx.textAlign = "center";
-  ctx.font = "bold 52px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-  ctx.fillText("🌿 오늘, 내 마음 한 줄", W/2, 98);
-
-  /* white inner card */
-  ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(64, 214, W-128, H-380, 36); else ctx.rect(64, 214, W-128, H-380);
-  ctx.fill();
-
-  ctx.font = "130px sans-serif";
-  ctx.fillText(em.emoji, W/2, 430);
-
-  var text = mainTextOf(r, mode);
-  var preset = textSizePreset();
-  var fitted = fitText(ctx, text, W-260, preset.card, preset.min, 5);
-  var guard = 0;
-  while (fitted.lines.length * fitted.lineHeight > 440 && fitted.size > 30 && guard < 8){
-    fitted = fitText(ctx, text, W-260, fitted.size - 8, 28, fitted.lines.length + 2);
-    guard++;
-  }
-  ctx.fillStyle = "#22312a";
-  ctx.font = canvasFont(fitted.size);
-  var y = 560;
-  fitted.lines.forEach(function(line){ ctx.fillText(line, W/2, y); y += fitted.lineHeight; });
-
-  /* the other text, smaller, when both exist */
-  var other = (mode === "seed" ? r.line : r.seed);
-  if (other && other !== text && y < H-420){
-    y += 26;
-    ctx.fillStyle = "#d96f4e";
-    ctx.font = "bold 36px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-    ctx.fillText(mode === "seed" ? "✍️ 오늘의 한 줄" : "🌱 디카시 씨앗", W/2, y); y += 58;
-    ctx.fillStyle = "#41544a";
-    ctx.font = "40px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-    wrapText(ctx, String(other).replace(/\s*\/\s*/g,"\n"), W-280).slice(0,3).forEach(function(line){
-      ctx.fillText(line, W/2, y); y += 58;
-    });
-  }
-  ctx.fillStyle = "#5a6d61";
-  ctx.font = "38px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-  ctx.fillText(fmtDate(r.date) + "  ·  " + em.emoji + " " + r.emotion, W/2, H-196);
-  ctx.font = "34px 'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
-  ctx.fillText("공감인문학연구소 김숙남 강사", W/2, H-138);
+  if (styleId === "hanji") drawHanjiPostcard(ctx, W, H, r, mode, em, img);
+  else if (styleId === "frame") drawFramePostcard(ctx, W, H, r, mode, em, img);
+  else drawPolaroidPostcard(ctx, W, H, r, mode, em, img);
   return canvas;
+}
+
+/* Canvas only uses a web font once it has loaded, so wait for the fonts
+   before drawing. If they cannot load (offline, slow network), draw anyway
+   after a short wait and the device font takes over. */
+function ensurePostcardFonts(text, done){
+  if (!document.fonts || !document.fonts.load){ done(); return; }
+  var families = ["Gaegu", "Gowun Batang", "Noto Serif KR", "Noto Sans KR", "Nanum Brush Script", "Black Han Sans"];
+  var finished = false;
+  function finish(){ if (!finished){ finished = true; done(); } }
+  var timer = setTimeout(finish, 2600);
+  var jobs = [];
+  try {
+    families.forEach(function(f){
+      [400, 700].forEach(function(w){
+        try {
+          jobs.push(document.fonts.load(w + ' 60px "' + f + '"', text || "오늘 내 마음 한 줄").catch(function(){}));
+        } catch(e){}
+      });
+    });
+  } catch(e){ clearTimeout(timer); finish(); return; }
+  Promise.all(jobs).then(function(){ clearTimeout(timer); finish(); }, function(){ clearTimeout(timer); finish(); });
+}
+function buildPostcardCanvas(r, mode, styleId, done){
+  var drawnText = [mainTextOf(r, mode), r.line || "", r.seed || "", fmtDate(r.date),
+                   r.emotion || "", "오늘, 내 마음 한 줄", "공감인문학연구소 김숙남 강사"].join(" ");
+  ensurePostcardFonts(drawnText, function(){
+    if (r.photo){
+      var img = new Image();
+      img.onload = function(){ done(drawPostcard(r, mode, styleId, img)); };
+      img.onerror = function(){ done(drawPostcard(r, mode, styleId, null)); };
+      img.src = r.photo;
+    } else {
+      done(drawPostcard(r, mode, styleId, null));
+    }
+  });
 }
 
 /* ================= render ================= */
@@ -1669,6 +2219,7 @@ document.getElementById("albumInput").addEventListener("change", function(){
   this.value = "";
 });
 
+bindFontToggle();
 applyFontSize();
 render();
 </script>
